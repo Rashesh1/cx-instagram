@@ -21,7 +21,7 @@ def cmd_validate(_a):
 
 
 def cmd_render(a):
-    from cxig.render import render_jpg
+    from cxig.render import render_jpg, unsafe_slides
     tokens = json.loads(TOKENS.read_text(encoding="utf-8"))
     for p in load_queue(QUEUE_DIR):
         if a.id not in ("all", p.id):
@@ -29,6 +29,10 @@ def cmd_render(a):
         probs = validate_post(p) + check_post(p)
         if probs:
             print(f"skip {p.id}: {'; '.join(probs)}")
+            continue
+        bad = unsafe_slides(p, tokens)
+        if bad:
+            print(f"skip {p.id}: text outside safe zone on slides {bad}, shorten them")
             continue
         render_jpg(p, tokens, Path("media") / p.id)
         print(f"rendered {p.id}")

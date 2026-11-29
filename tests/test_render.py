@@ -28,3 +28,17 @@ def test_jpg_valid(tmp_path):
     files = sorted(tmp_path.glob("slide-*.jpg"))
     assert len(files) == 3
     assert files[0].read_bytes()[:2] == b"\xff\xd8"  # JPEG magic bytes; Instagram rejects PNG
+
+@pytest.mark.slow
+def test_safe_zone_flags_overflowing_slide():
+    from cxig.render import unsafe_slides
+    long = make(slides=[
+        {"kind": "cover", "title": "Short"},
+        {"kind": "info", "title": "Too much", "bullets": [f"Bullet number {i} with words" for i in range(14)]},
+        {"kind": "cta", "title": "Ok"}])
+    assert unsafe_slides(long, TOKENS) == [2]
+
+@pytest.mark.slow
+def test_safe_zone_passes_normal_post():
+    from cxig.render import unsafe_slides
+    assert unsafe_slides(make(), TOKENS) == []

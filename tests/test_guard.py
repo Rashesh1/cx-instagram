@@ -31,3 +31,15 @@ def test_delivery_window_allowed():
 def test_post_text_collects_everything():
     t = post_text(make())
     assert "Tiles ab train se bhi" in t and "Factory se pickup" in t and "Caption" in t
+
+def test_indian_price_notation_blocked():
+    assert problems(caption="Sirf 4500/- mein container")
+    assert problems(caption="45 rupaye per box")
+    assert problems(caption="Rate 2000 rupees")
+
+def test_date_with_tak_blocked():
+    assert problems(caption="Maal 15 dec tak pahunch jayega")
+    assert problems(caption="15 December tak maal aapke paas")
+
+def test_counts_and_windows_still_allowed():
+    assert problems(caption="Har 3-4 din mein update, 10 container ek rake mein") == []

@@ -28,6 +28,10 @@ def validate_post(p: Post) -> list[str]:
         errs.append(f"status must be one of {sorted(VALID_STATUS)}, got {p.status!r}")
     if p.type == "carousel" and not (3 <= len(p.slides) <= 10):
         errs.append(f"slides must be 3-10 for a carousel, got {len(p.slides)}")
+    if len(p.caption) > 2200:  # Instagram API hard limit
+        errs.append(f"caption must be <= 2200 chars, got {len(p.caption)}")
+    if len(p.hashtags) > 30:  # Instagram API hard limit
+        errs.append(f"hashtags must be <= 30, got {len(p.hashtags)}")
     return errs
 
 

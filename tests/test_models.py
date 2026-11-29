@@ -40,3 +40,11 @@ def test_load_queue_sorted(tmp_path):
     for pid, d in [("b", "2026-12-02"), ("a", "2026-12-01")]:
         save_post(make(id=pid, publish_date=d), tmp_path / f"{pid}.json")
     assert [p.id for p in load_queue(tmp_path)] == ["a", "b"]
+
+def test_validate_caption_too_long():
+    # Instagram rejects captions over 2200 chars
+    assert any("caption" in e for e in validate_post(make(caption="x" * 2201)))
+
+def test_validate_too_many_hashtags():
+    # Instagram allows max 30 hashtags per post
+    assert any("hashtags" in e for e in validate_post(make(hashtags=[f"#t{i}" for i in range(31)])))
