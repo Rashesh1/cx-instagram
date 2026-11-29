@@ -18,6 +18,7 @@ jobs:
       - name: Publish next due post
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python -m cxig publish
       - name: Commit status change

@@ -1,8 +1,8 @@
 import time
 import requests
 
-API = "https://graph.instagram.com/v23.0"
-REFRESH_URL = "https://graph.instagram.com/refresh_access_token"
+# Instagram API with Unified Login: system-user token, IG account id in path (/me is the system user).
+API = "https://graph.facebook.com/v27.0"
 
 
 class IGError(RuntimeError):
@@ -10,8 +10,9 @@ class IGError(RuntimeError):
 
 
 class IGClient:
-    def __init__(self, token, session=None, sleep=time.sleep, poll_tries=30, poll_every=5):
+    def __init__(self, token, ig_user_id, session=None, sleep=time.sleep, poll_tries=30, poll_every=5):
         self.token = token
+        self.ig = ig_user_id
         self.s = session or requests
         self.sleep = sleep
         self.poll_tries, self.poll_every = poll_tries, poll_every
@@ -42,16 +43,10 @@ class IGClient:
 
     def publish_carousel(self, image_urls, caption) -> str:
         children = [
-            self._post("me/media", image_url=u, is_carousel_item="true")["id"]
+            self._post(f"{self.ig}/media", image_url=u, is_carousel_item="true")["id"]
             for u in image_urls
         ]
-        parent = self._post("me/media", media_type="CAROUSEL",
+        parent = self._post(f"{self.ig}/media", media_type="CAROUSEL",
                             children=",".join(children), caption=caption)["id"]
         self._wait_finished(parent)
-        return self._post("me/media_publish", creation_id=parent)["id"]
-
-    def refresh_token(self) -> str:
-        r = self._check(self.s.get(
-            REFRESH_URL,
-            params={"grant_type": "ig_refresh_token", "access_token": self.token}, timeout=60))
-        return r["access_token"]
+        return self._post(f"{self.ig}/media_publish", creation_id=parent)["id"]

@@ -22,8 +22,10 @@ def test_publish_carousel_sequence():
         FakeResp({"status_code": "FINISHED"}),
         FakeResp({"id": "media123"}),
     ])
-    c = IGClient("TOKEN", session=s, sleep=lambda x: None)
+    c = IGClient("TOKEN", "IG1", session=s, sleep=lambda x: None)
     assert c.publish_carousel(["u1", "u2", "u3"], "cap") == "media123"
+    assert s.calls[0][1].endswith("/v27.0/IG1/media")
+    assert s.calls[5][1].endswith("/IG1/media_publish")
     assert s.calls[0][2]["data"]["is_carousel_item"] == "true"
     assert s.calls[0][2]["data"]["image_url"] == "u1"
     parent = s.calls[3][2]["data"]
@@ -32,7 +34,7 @@ def test_publish_carousel_sequence():
 
 def test_error_response_raises():
     s = FakeSession([FakeResp({"error": {"message": "bad token", "code": 190}}, 400)])
-    c = IGClient("TOKEN", session=s, sleep=lambda x: None)
+    c = IGClient("TOKEN", "IG1", session=s, sleep=lambda x: None)
     with pytest.raises(IGError, match="bad token"):
         c.publish_carousel(["u1", "u2"], "cap")
 
@@ -42,7 +44,7 @@ def test_poll_waits_until_finished():
         FakeResp({"status_code": "IN_PROGRESS"}), FakeResp({"status_code": "FINISHED"}),
         FakeResp({"id": "m"}),
     ])
-    c = IGClient("T", session=s, sleep=lambda x: None)
+    c = IGClient("T", "IG1", session=s, sleep=lambda x: None)
     assert c.publish_carousel(["a", "b"], "x") == "m"
 
 def test_poll_error_status_raises():
@@ -50,11 +52,6 @@ def test_poll_error_status_raises():
         FakeResp({"id": "c1"}), FakeResp({"id": "c2"}), FakeResp({"id": "p"}),
         FakeResp({"status_code": "ERROR"}),
     ])
-    c = IGClient("T", session=s, sleep=lambda x: None)
+    c = IGClient("T", "IG1", session=s, sleep=lambda x: None)
     with pytest.raises(IGError, match="ERROR"):
         c.publish_carousel(["a", "b"], "x")
-
-def test_refresh_token_returns_new():
-    s = FakeSession([FakeResp({"access_token": "NEW", "expires_in": 5184000})])
-    assert IGClient("OLD", session=s).refresh_token() == "NEW"
-    assert s.calls[0][2]["params"]["grant_type"] == "ig_refresh_token"

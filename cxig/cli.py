@@ -50,14 +50,8 @@ def cmd_publish(a):
         if p:
             print("\n".join(media_urls(p, repo)))
         return 0
-    pid = publish_due(QUEUE_DIR, today, repo, IGClient(os.environ["IG_TOKEN"]))
+    pid = publish_due(QUEUE_DIR, today, repo, IGClient(os.environ["IG_TOKEN"], os.environ["IG_USER_ID"]))
     print("published" if pid else "nothing due", pid or "")
-    return 0
-
-
-def cmd_refresh(_a):
-    from cxig.ig_client import IGClient
-    print(IGClient(os.environ["IG_TOKEN"]).refresh_token())
     return 0
 
 
@@ -69,7 +63,6 @@ def main(argv=None):
     pb = sub.add_parser("publish")
     pb.add_argument("--dry-run", action="store_true"); pb.add_argument("--today")
     pb.set_defaults(fn=cmd_publish)
-    sub.add_parser("refresh").set_defaults(fn=cmd_refresh)
     a = ap.parse_args(argv)
     return a.fn(a)
 
