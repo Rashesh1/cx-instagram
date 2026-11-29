@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 .env
 *.pyc
+# private ops scripts (contain Oracle tenancy OCIDs); repo will be public
+ops/
