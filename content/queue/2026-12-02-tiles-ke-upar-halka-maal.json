@@ -1,0 +1,53 @@
+{
+  "id": "2026-12-02-tiles-ke-upar-halka-maal",
+  "topic": "add-on light cargo on top of tile container",
+  "publish_date": "2026-12-02",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Tiles ke upar aur kya bheja ja sakta hai?"
+    },
+    {
+      "kind": "info",
+      "title": "Container mein jagah bachti hai",
+      "body": "Tiles bhaari hote hain, isliye container mein upar ki jagah aksar khaali reh jaati hai. Wahan halka maal aa sakta hai."
+    },
+    {
+      "kind": "info",
+      "title": "Kya-kya ja sakta hai",
+      "bullets": [
+        "Sanitaryware",
+        "Cardboard boxes",
+        "Disposable cutlery",
+        "Dusre halke samaan"
+      ]
+    },
+    {
+      "kind": "info",
+      "title": "Fayda kya hai",
+      "body": "Ek hi container, ek hi coordination. Aapko alag se doosra transport dhoondhna nahi padta."
+    },
+    {
+      "kind": "info",
+      "title": "Dhyan rakhne wali baat",
+      "body": "Yeh maal ki kism aur container ki jagah par depend karta hai. Pehle enquiry karein, hum bata denge ki aapka maal fit hoga ya nahi."
+    },
+    {
+      "kind": "cta",
+      "title": "Apna maal batayiye",
+      "body": "Hum dekhenge ki tiles ke saath kya jud sakta hai."
+    }
+  ],
+  "caption": "Tiles ke container mein upar ki jagah ka use halke maal ke liye ho sakta hai: sanitaryware, cartons, disposable cutlery aur aur bhi. Fit hoga ya nahi, enquiry par batayenge.",
+  "hashtags": [
+    "#morbitiles",
+    "#sanitaryware",
+    "#railfreight",
+    "#tilesdealer",
+    "#logistics",
+    "#containerexpress"
+  ],
+  "type": "carousel",
+  "status": "draft",
+  "ig_media_id": null
+}

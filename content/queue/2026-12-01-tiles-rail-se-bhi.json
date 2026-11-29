@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-01-tiles-rail-se-bhi",
+  "topic": "rail freight exists for tiles",
+  "publish_date": "2026-12-01",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Morbi ke tiles ab railway se bhi aa sakte hain"
+    },
+    {
+      "kind": "info",
+      "title": "Zyada log yeh jaante hi nahi",
+      "body": "Tiles ke liye aam taur par truck hi socha jaata hai. Par bulk maal ke liye rail ek seedha aur planned raasta hai."
+    },
+    {
+      "kind": "info",
+      "title": "Kaise kaam karta hai",
+      "bullets": [
+        "Morbi factory se maal pickup",
+        "Railway container mein loading",
+        "Train se aapke shehar tak",
+        "Wahan se aapke godown tak delivery"
+      ]
+    },
+    {
+      "kind": "info",
+      "title": "Aapko kya milta hai",
+      "bullets": [
+        "Door-to-door, ek hi jagah se coordination",
+        "GST invoice aur saare documents",
+        "Har 3-4 din mein status update",
+        "Deri ho to hum pehle bataate hain"
+      ]
+    },
+    {
+      "kind": "info",
+      "title": "Kiske liye theek hai",
+      "body": "Jo dealer pehle se plan karke bulk mein maal mangwate hain. Jinhe turant chahiye, unke liye hum seedhi baat batayenge."
+    },
+    {
+      "kind": "cta",
+      "title": "Apne route ke baare mein poochiye",
+      "body": "Siliguri, Patna, Guwahati, Dhamalgao."
+    }
+  ],
+  "caption": "Morbi ke tiles ab railway se bhi aa sakte hain. Door-to-door, GST invoice ke saath, aur har 3-4 din mein update. Apne shehar ke liye poochna ho to bio ka WhatsApp link use karein.",
+  "hashtags": [
+    "#morbitiles",
+    "#tilesdealer",
+    "#railfreight",
+    "#siliguri",
+    "#patna",
+    "#guwahati",
+    "#containerexpress"
+  ],
+  "type": "carousel",
+  "status": "draft",
+  "ig_media_id": null
+}

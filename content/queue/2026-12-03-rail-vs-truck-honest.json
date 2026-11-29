@@ -1,0 +1,56 @@
+{
+  "id": "2026-12-03-rail-vs-truck-honest",
+  "topic": "honest rail vs truck",
+  "publish_date": "2026-12-03",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Rail ya truck: kaun kiske liye?"
+    },
+    {
+      "kind": "info",
+      "title": "Truck kab theek hai",
+      "bullets": [
+        "Turant chahiye",
+        "Chhota ya kam maal",
+        "Last-minute order"
+      ]
+    },
+    {
+      "kind": "info",
+      "title": "Rail kab theek hai",
+      "bullets": [
+        "Bulk maal",
+        "Pehle se planning",
+        "Ek hi coordinator se door-to-door"
+      ]
+    },
+    {
+      "kind": "info",
+      "title": "Hum kya alag karte hain",
+      "body": "Hum rail ke saath jo kuch hota hai woh sambhalte hain: pickup, loading, documents, delivery. Aap ko baar-baar poochna nahi padta."
+    },
+    {
+      "kind": "info",
+      "title": "Seedhi baat",
+      "body": "Rail sabke liye nahi hai. Agar aapke liye truck behtar hai, to hum wahi bataayenge."
+    },
+    {
+      "kind": "cta",
+      "title": "Pehle apna plan bataiye",
+      "body": "Phir hum sahi raasta batayenge."
+    }
+  ],
+  "caption": "Rail aur truck dono ki apni jagah hai. Bulk aur planned maal ke liye rail, turant ke liye truck. Apna case batayiye, hum seedhi salah denge.",
+  "hashtags": [
+    "#railfreight",
+    "#truckvsrail",
+    "#morbitiles",
+    "#tilesdealer",
+    "#logistics",
+    "#containerexpress"
+  ],
+  "type": "carousel",
+  "status": "draft",
+  "ig_media_id": null
+}
