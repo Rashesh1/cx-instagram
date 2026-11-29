@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** A free pipeline where approved carousel posts (JSON in git) are rendered to PNG, and a GitHub Actions cron publishes one per day to Instagram via the official Graph API, with automatic token refresh.
+**Goal:** A free pipeline where approved carousel posts (JSON in git) are rendered to JPEG, and a GitHub Actions cron publishes one per day to Instagram via the official Graph API, with automatic token refresh.
 
-**Architecture:** Python package `cxig`. Posts live as JSON files in `content/queue/`. Rendering is done locally (`python -m cxig render`) and the PNGs are committed under `media/<id>/`, so the daily Action needs no browser: it only reads the queue, builds `raw.githubusercontent.com` URLs, calls the Graph API, flips status to `published`, and commits. A guard module blocks rates, fixed delivery dates and guarantee claims before a post can be rendered or published.
+**Architecture:** Python package `cxig`. Posts live as JSON files in `content/queue/`. Rendering is done locally (`python -m cxig render`) and the JPEGs are committed under `media/<id>/`, so the daily Action needs no browser: it only reads the queue, builds `raw.githubusercontent.com` URLs, calls the Graph API, flips status to `published`, and commits. A guard module blocks rates, fixed delivery dates and guarantee claims before a post can be rendered or published.
 
 **Tech Stack:** Python 3.11+, requests, Playwright (Chromium, local render only), pytest, GitHub Actions, Instagram API with Instagram Login (`graph.instagram.com`).
 
@@ -24,7 +24,7 @@ instagram/
   cxig/__init__.py            empty
   cxig/models.py              Post dataclass, load/save/validate, queue listing
   cxig/guard.py               rule checker -> list of problems
-  cxig/render.py              post -> HTML -> PNG slides
+  cxig/render.py              post -> HTML -> JPEG slides (Instagram only accepts JPEG)
   cxig/ig_client.py           Graph API calls (carousel, refresh)
   cxig/publish.py             pick due post, publish, mark status
   cxig/cli.py                 argparse entry: validate | render | publish | refresh
@@ -32,7 +32,7 @@ instagram/
   brand/tokens.json           colours, fonts, brand strings
   brand/TASTE.md              voice + banned claims + lessons log
   content/queue/*.json        one post per file
-  media/<id>/slide-N.png      rendered slides (committed)
+  media/<id>/slide-N.jpg      rendered slides (committed)
   tests/test_models.py  tests/test_guard.py  tests/test_render.py
   tests/test_ig_client.py  tests/test_publish.py
   .github/workflows/publish.yml   daily cron
@@ -173,7 +173,7 @@ from dataclasses import dataclass, asdict
 from pathlib import Path
 
 VALID_TYPES = {"carousel", "reel"}
-VALID_STATUS = {"draft", "approved", "published", "failed"}
+VALID_STATUS = {"draft", "approved", "published"}
 QUEUE_DIR = Path("content/queue")
 
 
@@ -402,10 +402,9 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 
 ```python
 import json
-import struct
 import pytest
 from pathlib import Path
-from cxig.render import build_carousel_html, render_png
+from cxig.render import build_carousel_html, render_jpg
 from tests.test_models import make
 
 TOKENS = json.loads(Path("brand/tokens.json").read_text(encoding="utf-8"))
@@ -429,12 +428,11 @@ def test_cta_line_in_cta_slide():
     assert TOKENS["cta_line"] in build_carousel_html(make(), TOKENS)
 
 @pytest.mark.slow
-def test_png_size(tmp_path):
-    render_png(make(), TOKENS, tmp_path)
-    files = sorted(tmp_path.glob("slide-*.png"))
+def test_jpg_valid(tmp_path):
+    render_jpg(make(), TOKENS, tmp_path)
+    files = sorted(tmp_path.glob("slide-*.jpg"))
     assert len(files) == 3
-    w, h = struct.unpack(">II", files[0].read_bytes()[16:24])
-    assert (w, h) == (1080, 1350)
+    assert files[0].read_bytes()[:2] == b"\xff\xd8"  # JPEG magic bytes; Instagram rejects PNG
 ```
 
 - [ ] **Step 2: Run, expect FAIL** — `pytest tests/test_render.py -v` (`ModuleNotFoundError: cxig.render`)
@@ -505,7 +503,7 @@ def build_carousel_html(post, tokens) -> str:
             f"<body>{slides}</body></html>")
 
 
-def render_png(post, tokens, out_dir) -> list[Path]:
+def render_jpg(post, tokens, out_dir) -> list[Path]:
     from playwright.sync_api import sync_playwright
 
     out = Path(out_dir)
@@ -517,8 +515,8 @@ def render_png(post, tokens, out_dir) -> list[Path]:
         page = browser.new_page(viewport={"width": 1080, "height": 1350})
         page.set_content(html, wait_until="networkidle")
         for i, el in enumerate(page.query_selector_all(".slide"), 1):
-            path = out / f"slide-{i}.png"
-            el.screenshot(path=str(path))
+            path = out / f"slide-{i}.jpg"
+            el.screenshot(path=str(path), type="jpeg", quality=90)
             paths.append(path)
         browser.close()
     return paths
@@ -532,7 +530,7 @@ Note: the f-string-free CSS uses `{name}` placeholders replaced manually, so lit
 
 ```bash
 git add cxig/render.py tests/test_render.py
-git commit -m "feat: carousel HTML builder and Playwright PNG renderer
+git commit -m "feat: carousel HTML builder and Playwright JPEG renderer
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ```
@@ -717,7 +715,7 @@ def test_pick_due_only_approved_and_due():
 def test_media_urls():
     p = make(id="x")
     assert media_urls(p, "me/repo") == [
-        f"https://raw.githubusercontent.com/me/repo/main/media/x/slide-{i}.png" for i in (1, 2, 3)]
+        f"https://raw.githubusercontent.com/me/repo/main/media/x/slide-{i}.jpg" for i in (1, 2, 3)]
 
 class FakeClient:
     def __init__(self, fail=False): self.fail, self.args = fail, None
@@ -740,13 +738,13 @@ def test_publish_marks_published(tmp_path):
     assert p.status == "published" and p.ig_media_id == "media999"
     assert c.args[1] == "Hello\n\n#a #b"
 
-def test_publish_failure_marks_failed(tmp_path):
+def test_publish_failure_keeps_approved(tmp_path):
     q = _setup(tmp_path)
     try:
         publish_due(q, "2026-12-01", "me/repo", FakeClient(fail=True), url_ok=lambda u: True)
     except RuntimeError:
         pass
-    assert load_post(q / "p1.json").status == "failed"
+    assert load_post(q / "p1.json").status == "approved"
 
 def test_guard_violation_blocks_publish(tmp_path):
     q = _setup(tmp_path, caption="Sirf ₹45 per sq ft")
@@ -789,7 +787,7 @@ def pick_due(posts, today):
 
 def media_urls(post, repo):
     base = f"https://raw.githubusercontent.com/{repo}/main/media/{post.id}"
-    return [f"{base}/slide-{i}.png" for i in range(1, len(post.slides) + 1)]
+    return [f"{base}/slide-{i}.jpg" for i in range(1, len(post.slides) + 1)]
 
 
 def _url_ok(url):
@@ -812,12 +810,7 @@ def publish_due(queue_dir, today, repo, client, url_ok=_url_ok):
     caption = post.caption
     if post.hashtags:
         caption += "\n\n" + " ".join(post.hashtags)
-    try:
-        post.ig_media_id = client.publish_carousel(urls, caption)
-    except Exception:
-        post.status = "failed"
-        save_post(post, path)
-        raise
+    post.ig_media_id = client.publish_carousel(urls, caption)
     post.status = "published"
     save_post(post, path)
     return post.id
@@ -867,7 +860,7 @@ def cmd_validate(_a):
 
 
 def cmd_render(a):
-    from cxig.render import render_png
+    from cxig.render import render_jpg
     tokens = json.loads(TOKENS.read_text(encoding="utf-8"))
     for p in load_queue(QUEUE_DIR):
         if a.id not in ("all", p.id):
@@ -876,7 +869,7 @@ def cmd_render(a):
         if probs:
             print(f"skip {p.id}: {'; '.join(probs)}")
             continue
-        render_png(p, tokens, Path("media") / p.id)
+        render_jpg(p, tokens, Path("media") / p.id)
         print(f"rendered {p.id}")
     return 0
 
@@ -1020,7 +1013,7 @@ python -m cxig validate
 python -m cxig render all
 open media/2026-12-01-tiles-rail-se-bhi
 ```
-Expected: `ok` for all 3 posts, "rendered" x3, Finder shows 6 PNGs (1080x1350). Open them and eyeball: text not clipped, nothing overlaps the counter. If a slide overflows, shorten that slide's text (do not shrink fonts globally).
+Expected: `ok` for all 3 posts, "rendered" x3, Finder shows 6 JPEGs (1080x1350). Open them and eyeball: text not clipped, nothing overlaps the counter. If a slide overflows, shorten that slide's text (do not shrink fonts globally).
 
 - [ ] **Step 5: Commit (drafts + media)**
 
@@ -1109,14 +1102,13 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python -m cxig publish
       - name: Commit status change
-        if: always()
         run: |
           git config user.name "cx-bot"
           git config user.email "cx-bot@users.noreply.github.com"
           git add content/queue
           git diff --cached --quiet || (git commit -m "bot: update post status" && git push)
 ```
-Note: `if: always()` also records `failed` status when publishing raised, so a broken post is not retried daily. The job still shows red, and GitHub emails you on failure.
+Note: a failed run leaves the post `approved`, so it retries next day; the job shows red and GitHub emails you.
 
 - [ ] **Step 2: Create `.github/workflows/refresh-token.yml`** (needs a PAT secret `GH_PAT` with `repo` scope, because the default token cannot write secrets)
 
