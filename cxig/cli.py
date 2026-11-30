@@ -50,6 +50,26 @@ def cmd_render(a):
     return 0
 
 
+def cmd_reel(a):
+    from cxig.reel import render_reel, VOICE
+    tokens = json.loads(TOKENS.read_text(encoding="utf-8"))
+    posts = load_queue(QUEUE_DIR)
+    clashes = reuse_conflicts(posts)
+    for p in posts:
+        if a.id not in ("all", p.id):
+            continue
+        probs = _problems(p, clashes)
+        if probs:
+            print(f"skip {p.id}: {'; '.join(probs)}")
+            continue
+        if not any(s.get("say") for s in p.slides):
+            print(f"skip {p.id}: no voiceover lines (`say`) yet")
+            continue
+        out = render_reel(p, tokens, Path("media") / p.id / "reel.mp4", voice=a.voice or VOICE, music=a.music)
+        print(f"reel {out}")
+    return 0
+
+
 def cmd_publish(a):
     from cxig.ig_client import IGClient
     from cxig.publish import publish_due, pick_due, media_urls
@@ -71,6 +91,8 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("validate").set_defaults(fn=cmd_validate)
     r = sub.add_parser("render"); r.add_argument("id", nargs="?", default="all"); r.set_defaults(fn=cmd_render)
+    rl = sub.add_parser("reel"); rl.add_argument("id", nargs="?", default="all")
+    rl.add_argument("--voice"); rl.add_argument("--music"); rl.set_defaults(fn=cmd_reel)
     pb = sub.add_parser("publish")
     pb.add_argument("--dry-run", action="store_true"); pb.add_argument("--today")
     pb.set_defaults(fn=cmd_publish)

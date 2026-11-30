@@ -1,3 +1,4 @@
 requests>=2.32
 playwright>=1.55
 pytest>=8.3
+edge-tts>=7.0

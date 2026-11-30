@@ -13,3 +13,6 @@ assets/photos/*
 assets/photos/service/*
 !assets/photos/service/cx-site/
 .DS_Store
+
+# reels are rendered locally (large); published from the render machine
+media/**/*.mp4
