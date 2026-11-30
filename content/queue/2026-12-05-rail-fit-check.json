@@ -1,0 +1,100 @@
+{
+  "id": "2026-12-05-rail-fit-check",
+  "pillar": "service",
+  "topic": "Fit check: which dealers rail freight suits, myths vs facts, when truck is better",
+  "publish_date": "2026-12-05",
+  "slides": [
+    {
+      "kind": "cover",
+      "variant": "photo",
+      "photo": "containers-33587048",
+      "pills": [
+        "30 second test"
+      ],
+      "label": "Tile aur sanitaryware dealers",
+      "title": "Mahine mein 2+ container?\n*Yeh* aapke liye hai.",
+      "sub": "5 sawaal. Pata chalega rail aapke kaam ka hai ya nahi."
+    },
+    {
+      "kind": "checklist",
+      "photo": "tiles-7047482",
+      "label": "01 · Apne aap se poochhiye",
+      "title": "Rail aapke liye *sahi* hai?",
+      "items": [
+        "Har mahine ek se zyada container maal aata hai",
+        "Order 2 se 3 hafte pehle plan ho jaata hai",
+        "Maal Morbi ya Gujarat se aata hai",
+        "Godown pe poora container utaarne ki jagah hai",
+        "Har baar truck dhoondhne se thak gaye hain"
+      ],
+      "verdict": "3 ya zyada *haan*? Rail aapke kaam ka hai."
+    },
+    {
+      "kind": "compare",
+      "label": "02 · Suni hui baatein",
+      "title": "Rail ke baare mein *sach*",
+      "cols": [
+        {
+          "name": "Suna hai",
+          "when": "Purani dhaarna",
+          "photo": "trucks-38354010",
+          "items": [
+            "Rail mein maal ki koi khabar nahi",
+            "Rail sirf badi companies ke liye",
+            "Kaagazi kaam bahut"
+          ]
+        },
+        {
+          "name": "Sach",
+          "when": "Aaj ka tareeka",
+          "photo": "rail-7237530",
+          "hi": true,
+          "items": [
+            "Raste bhar updates milte hain",
+            "Ek poore container se shuru",
+            "E-way bill aur documents hum sambhalte hain"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "photo",
+      "photo": "trucks-29125191",
+      "label": "03 · Seedhi baat",
+      "title": "Kab *truck* hi behtar hai",
+      "callouts": [
+        {
+          "t": "Maal turant chahiye"
+        },
+        {
+          "t": "Chhota ya ek baar ka load"
+        },
+        {
+          "t": "Bina planning ka order"
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "photo": "containers-35516930",
+      "label": "Share karein",
+      "title": "Kisi *partner* ko bhejiye",
+      "action": "Save karein",
+      "sub": "Jo har mahine Morbi se maal mangwata hai."
+    }
+  ],
+  "caption": "Mahine mein 2+ container mangwate hain? Yeh 30 second test kijiye.\n\nRail har dealer ke liye nahi hai. Jo bulk mein, plan karke, Morbi se maal mangwate hain, unke liye rail kaam ka hai. Urgent ya chhote load ke liye truck hi theek hai.\n\nAapke kitne 'haan' aaye? Comment mein number likhiye.",
+  "hashtags": [
+    "#tilesdealer",
+    "#railfreight",
+    "#morbitiles",
+    "#sanitaryware",
+    "#siliguri",
+    "#guwahati",
+    "#patna",
+    "#containerxpress"
+  ],
+  "type": "carousel",
+  "status": "draft",
+  "ig_media_id": null
+}

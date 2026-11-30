@@ -60,3 +60,12 @@ def test_render_removes_stale_slides(tmp_path):
     (tmp_path / "slide-9.jpg").write_bytes(b"old")
     render_jpg(make(), TOKENS, tmp_path)
     assert sorted(p.name for p in tmp_path.glob("slide-*.jpg")) == ["slide-1.jpg", "slide-2.jpg", "slide-3.jpg"]
+
+
+def test_timeline_and_checklist_render_and_cta_action():
+    p = make(slides=[
+        {"kind": "timeline", "title": "T", "stops": [{"when": "March", "t": "a", "d": "b"}, {"when": "Now", "t": "c", "now": True}]},
+        {"kind": "checklist", "photo": "fix-a", "title": "C", "items": ["x", "y"], "verdict": "3 *haan*"},
+        {"kind": "cta", "title": "Bye", "action": "Follow karein"}])
+    html = build_carousel_html(p, TOKENS)
+    assert 'class="stop now"' in html and "<li>x</li>" in html and "Follow karein →" in html

@@ -1,59 +1,70 @@
 {
   "id": "2026-12-04-morbi-gas-tile-rates",
   "pillar": "news",
-  "topic": "Morbi fuel cost shock (gas to propane) and what it means for tile dealers",
+  "topic": "Report: Morbi fuel crisis March to November 2026, start, peak, now, what it means for dealers",
   "publish_date": "2026-12-04",
   "slides": [
     {
       "kind": "cover",
       "variant": "photo",
       "photo": "industry-17585996",
-      "pills": ["CX Khabar · Morbi"],
-      "label": "Tile dealers, yeh khabar aapke liye",
-      "title": "Morbi mein *fuel* mehnga.\nTiles par asar.",
-      "sub": "Kya hua, aur dealers ke liye iska matlab."
+      "pills": ["CX Report · Morbi"],
+      "label": "March se November tak",
+      "title": "Morbi fuel crisis.\n*Ab* kahan hai?",
+      "sub": "Poori kahani 6 slides mein. Save karke rakhiye."
     },
     {
-      "kind": "photo",
-      "photo": "industry-18920790",
-      "label": "01 · Kya hua",
-      "title": "Kiln ka ==kharcha== badha",
-      "callouts": [
-        {"t": "West Asia tension se gas supply par asar"},
-        {"t": "Kai units propane ki taraf shift"},
-        {"t": "Production ki laagat upar"}
+      "kind": "timeline",
+      "label": "01 · Kab kya hua",
+      "title": "9 mahine, *5* mod",
+      "stops": [
+        {"when": "Shuruaat March", "t": "Propane ruka, gas kam", "d": "West Asia war ke baad supply par asar"},
+        {"when": "Mid March", "t": "400+ units band", "d": "Pehle 3 hafte ke liye, phir aage badha"},
+        {"when": "April se May", "t": "Dheere dheere restart", "d": "Gas wapas aayi, par mehngi"},
+        {"when": "1 June", "t": "Tiles ke daam badhe", "d": "Reports: lagbhag 10 se 20%"},
+        {"when": "Oct se Nov", "t": "Propane wapas, laagat upar", "d": "Zyada units propane par chal rahi hain", "now": true}
       ]
     },
     {
       "kind": "stat",
-      "photo": "tiles-30112371",
-      "label": "02 · Daam par asar",
-      "number": "18-19%",
-      "title": "Morbi tiles ke daam *badhe*",
-      "pills": ["Kajaria ke anumaan ke mutabik"]
+      "photo": "tiles-13543570",
+      "label": "02 · Sabse bada jhatka",
+      "number": "400+",
+      "unit": "units",
+      "title": "Mid March mein *ek saath* band",
+      "pills": ["3 hafte ka faisla, lamba chala"]
+    },
+    {
+      "kind": "photo",
+      "photo": "industry-18920790",
+      "label": "03 · Aaj ka haal",
+      "title": "Factories chalu, ==laagat== nahi utri",
+      "callouts": [
+        {"t": "Production wapas chal raha hai"},
+        {"t": "Fuel crisis se pehle se mehnga"},
+        {"t": "Gas aur propane ke daam abhi bhi badal rahe hain"}
+      ]
     },
     {
       "kind": "steps",
-      "label": "03 · Dealer kya karein",
-      "title": "Ab *planning* zaroori",
+      "label": "04 · Aapke liye matlab",
+      "title": "Daam aur supply, dono *plan* karein",
       "steps": [
-        {"t": "Order pehle confirm karein", "d": "Rate badalne se pehle quantity lock karein", "photo": "market-12917478"},
-        {"t": "Ready date factory se poochhein", "d": "Order book lambi chal rahi hai", "photo": "docs-7680681"},
-        {"t": "Transport bhi pehle se tay karein", "d": "Last-minute mein option kam milte hain", "photo": "loading-30824313"}
+        {"t": "Order pehle lock karein", "d": "Rate revision se pehle quantity confirm", "photo": "market-12917478"},
+        {"t": "Ready date factory se likhwa lein", "d": "Order book lambi chal sakti hai", "photo": "docs-7680681"},
+        {"t": "Transport bhi saath mein tay karein", "d": "Last minute mein option kam milte hain", "photo": "loading-30824313"}
       ]
     },
     {
       "kind": "cta",
       "photo": "rail-27624035",
-      "label": "Morbi → Siliguri · Guwahati · Patna",
-      "title": "Morbi ki khabar, *seedhe* aap tak",
-      "chat": [
-        "Morbi se agle mahine ka order plan kar raha hoon. Container ki planning kaise hogi?",
-        "Order ki ready date bhejiye. Pickup aur rake ke hisaab se aapko window batate hain."
-      ]
+      "label": "Har hafte Morbi aur rail ki khabar",
+      "title": "Apne *supplier* ko bhi bhejiye",
+      "sub": "Jo khabar aapke maal aur rate ko chhooti hai, hum seedhi bataate hain.",
+      "action": "Follow karein"
     }
   ],
-  "caption": "Morbi mein fuel mehnga, tiles par asar.\n\nWest Asia ki tension ke baad Morbi ki ceramic units ke liye gas mehngi hui, aur kai units propane par shift hui hain. Kajaria Ceramics ke anumaan ke mutabik Morbi mein tiles ke daam lagbhag 18-19% badhe; kuch reports isse bhi zyada bataati hain.\n\nDealers ke liye: order aur transport dono pehle se plan karein.\n\nSources: Moody's/TradingView, Kajaria commentary (Prabhat's Newsletter), EquityPandit. Hum Morbi ki aisi khabar har hafte laate rahenge. Follow karein.",
+  "caption": "Morbi fuel crisis: March se November tak, poori kahani.\n\nMarch mein propane ruka aur gas kam hui. Mid March mein 400+ ceramic units ne production roka. April se May tak dheere dheere restart hua, par gas mehngi mili. June mein tiles ke daam badhe (reports ke mutabik lagbhag 10 se 20%). Ab propane wapas hai, par laagat crisis se pehle wale level par nahi lauti.\n\nDealers ke liye: order, ready date aur transport, teeno pehle se plan karein.\n\nAapke market mein daam kitne badle? Comment mein batayiye.\n\nSources: DeshGujarat (18 Mar), Upstox/Newsdrum, BBC via AOL, Indian Ceramic News (June), BusinessLine via TradingView (Oct).",
   "hashtags": [
     "#morbi",
     "#morbitiles",
@@ -66,9 +77,12 @@
     "#containerxpress"
   ],
   "sources": [
-    "https://www.tradingview.com/news/moodys:37042fb9ad802:0-propane-is-back-in-morbi-but-rising-prices-cloud-ceramic-makers-recovery/",
-    "https://prabhat.substack.com/p/kajaria-ceramics",
-    "https://www.equitypandit.com/morbi-ceramic-industry-shifts-to-propane-on-price-hike/"
+    "https://deshgujarat.com/2026/03/18/over-400-ceramic-units-in-morbi-shut-due-to-gas-crisis-amid-west-asia-war/",
+    "https://upstox.com/news/business-news/latest-updates/gas-shortage-forces-shutdown-of-430-ceramic-units-for-three-weeks-in-gujarat-s-morbi/article-190860/",
+    "https://www.aol.com/news/indias-ceramic-hub-grinds-halt-084814241.html",
+    "https://www.whalesbook.com/news/English/industrial-goodsservices/Morbi-Ceramic-Hub-Restarts-After-Fuel-Crisis/6a30551dd017fdb509975f55",
+    "https://indianceramicnews.com/news/tiles-prices-to-rise-again-by-10-to-20-from-june-1",
+    "https://www.tradingview.com/news/moodys:37042fb9ad802:0-propane-is-back-in-morbi-but-rising-prices-cloud-ceramic-makers-recovery/"
   ],
   "type": "carousel",
   "status": "draft",
