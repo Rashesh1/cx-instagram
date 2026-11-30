@@ -309,6 +309,8 @@ def render_jpg(post, tokens, out_dir) -> list[Path]:
 
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob("slide-*.jpg"):  # a shorter re-render must not leave stale slides behind
+        old.unlink()
     paths = []
     with sync_playwright() as p:
         browser, page = _open(p, post, tokens)

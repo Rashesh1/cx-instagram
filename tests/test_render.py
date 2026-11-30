@@ -53,3 +53,10 @@ def test_rich_markup():
 def test_news_pillar_gets_dark_theme_and_tag():
     html = build_carousel_html(make(pillar="news", sources=["x"]), TOKENS)
     assert html.count('class="slide news ') == 3 and TOKENS["news_tag"] in html
+
+
+@pytest.mark.slow
+def test_render_removes_stale_slides(tmp_path):
+    (tmp_path / "slide-9.jpg").write_bytes(b"old")
+    render_jpg(make(), TOKENS, tmp_path)
+    assert sorted(p.name for p in tmp_path.glob("slide-*.jpg")) == ["slide-1.jpg", "slide-2.jpg", "slide-3.jpg"]
