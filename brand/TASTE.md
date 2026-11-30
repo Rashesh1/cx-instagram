@@ -21,6 +21,7 @@ Hinglish in Roman script. Dealer-to-dealer, calm, practical. Short sentences. No
 - No "guarantee", "100%", "cheapest", "no damage".
 - No competitor names. No Prestine mention.
 - No claims we cannot back (certifications, client counts, ratings).
+- Do not mention or promote Dhamalgao/Dibrugarh until owner confirms terminal access is back (paused Aug 2026).
 
 ## Visual
 Navy #1B2F5B, teal #4BADA0, cream #F7F4EF. Plus Jakarta Sans headings, Inter body. Cover = navy, info = cream, last slide = CTA navy. No stock handshake photos.
