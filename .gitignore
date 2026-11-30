@@ -10,3 +10,4 @@ ops/
 assets/photos/tiles-*.jpg
 assets/photos/sanitary-*.jpg
 assets/photos/light-cartons.jpg
+.DS_Store
