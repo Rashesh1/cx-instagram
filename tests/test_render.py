@@ -11,7 +11,7 @@ def test_html_has_one_slide_per_slide():
 
 def test_html_escapes_text():
     p = make(slides=[
-        {"kind": "cover", "photo": "rake-yard", "title": "A <b>&</b> *B*"},
+        {"kind": "cover", "photo": "fix-a", "title": "A <b>&</b> *B*"},
         {"kind": "steps", "title": "x", "steps": [{"t": "<i>"}]}, {"kind": "cta", "title": "y"}])
     html = build_carousel_html(p, TOKENS)
     assert "A &lt;b&gt;&amp;&lt;/b&gt; <em>B</em>" in html and "&lt;i&gt;" in html
@@ -34,7 +34,7 @@ def test_jpg_valid(tmp_path):
 def test_safe_zone_flags_overflowing_slide():
     from cxig.render import unsafe_slides
     long = make(slides=[
-        {"kind": "cover", "photo": "rake-yard", "title": "Short"},
+        {"kind": "cover", "photo": "fix-a", "title": "Short"},
         {"kind": "steps", "title": "Too much", "steps": [{"t": f"Step number {i} with words", "d": "more"} for i in range(14)]},
         {"kind": "cta", "title": "Ok"}])
     assert unsafe_slides(long, TOKENS) == [2]
@@ -48,3 +48,8 @@ def test_safe_zone_passes_normal_post():
 def test_rich_markup():
     from cxig.render import rich
     assert rich("a *b* ==c==\nd") == "a <em>b</em> <mark>c</mark><br>d"
+
+
+def test_news_pillar_gets_dark_theme_and_tag():
+    html = build_carousel_html(make(pillar="news", sources=["x"]), TOKENS)
+    assert html.count('class="slide news ') == 3 and TOKENS["news_tag"] in html

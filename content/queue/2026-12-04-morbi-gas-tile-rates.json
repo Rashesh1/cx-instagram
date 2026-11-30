@@ -1,0 +1,76 @@
+{
+  "id": "2026-12-04-morbi-gas-tile-rates",
+  "pillar": "news",
+  "topic": "Morbi fuel cost shock (gas to propane) and what it means for tile dealers",
+  "publish_date": "2026-12-04",
+  "slides": [
+    {
+      "kind": "cover",
+      "variant": "photo",
+      "photo": "industry-17585996",
+      "pills": ["CX Khabar · Morbi"],
+      "label": "Tile dealers, yeh khabar aapke liye",
+      "title": "Morbi mein *fuel* mehnga.\nTiles par asar.",
+      "sub": "Kya hua, aur dealers ke liye iska matlab."
+    },
+    {
+      "kind": "photo",
+      "photo": "industry-18920790",
+      "label": "01 · Kya hua",
+      "title": "Kiln ka ==kharcha== badha",
+      "callouts": [
+        {"t": "West Asia tension se gas supply par asar"},
+        {"t": "Kai units propane ki taraf shift"},
+        {"t": "Production ki laagat upar"}
+      ]
+    },
+    {
+      "kind": "stat",
+      "photo": "tiles-30112371",
+      "label": "02 · Daam par asar",
+      "number": "18-19%",
+      "title": "Morbi tiles ke daam *badhe*",
+      "pills": ["Kajaria ke anumaan ke mutabik"]
+    },
+    {
+      "kind": "steps",
+      "label": "03 · Dealer kya karein",
+      "title": "Ab *planning* zaroori",
+      "steps": [
+        {"t": "Order pehle confirm karein", "d": "Rate badalne se pehle quantity lock karein", "photo": "market-12917478"},
+        {"t": "Ready date factory se poochhein", "d": "Order book lambi chal rahi hai", "photo": "docs-7680681"},
+        {"t": "Transport bhi pehle se tay karein", "d": "Last-minute mein option kam milte hain", "photo": "loading-30824313"}
+      ]
+    },
+    {
+      "kind": "cta",
+      "photo": "rail-27624035",
+      "label": "Morbi → Siliguri · Guwahati · Patna",
+      "title": "Morbi ki khabar, *seedhe* aap tak",
+      "chat": [
+        "Morbi se agle mahine ka order plan kar raha hoon. Container ki planning kaise hogi?",
+        "Order ki ready date bhejiye. Pickup aur rake ke hisaab se aapko window batate hain."
+      ]
+    }
+  ],
+  "caption": "Morbi mein fuel mehnga, tiles par asar.\n\nWest Asia ki tension ke baad Morbi ki ceramic units ke liye gas mehngi hui, aur kai units propane par shift hui hain. Kajaria Ceramics ke anumaan ke mutabik Morbi mein tiles ke daam lagbhag 18-19% badhe; kuch reports isse bhi zyada bataati hain.\n\nDealers ke liye: order aur transport dono pehle se plan karein.\n\nSources: Moody's/TradingView, Kajaria commentary (Prabhat's Newsletter), EquityPandit. Hum Morbi ki aisi khabar har hafte laate rahenge. Follow karein.",
+  "hashtags": [
+    "#morbi",
+    "#morbitiles",
+    "#tilesdealer",
+    "#ceramicindustry",
+    "#tilesnews",
+    "#siliguri",
+    "#guwahati",
+    "#patna",
+    "#containerxpress"
+  ],
+  "sources": [
+    "https://www.tradingview.com/news/moodys:37042fb9ad802:0-propane-is-back-in-morbi-but-rising-prices-cloud-ceramic-makers-recovery/",
+    "https://prabhat.substack.com/p/kajaria-ceramics",
+    "https://www.equitypandit.com/morbi-ceramic-industry-shifts-to-propane-on-price-hike/"
+  ],
+  "type": "carousel",
+  "status": "draft",
+  "ig_media_id": null
+}

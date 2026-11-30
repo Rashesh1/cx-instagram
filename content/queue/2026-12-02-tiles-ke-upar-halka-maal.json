@@ -6,7 +6,7 @@
     {
       "kind": "cover",
       "variant": "photo",
-      "photo": "factory-loading",
+      "photo": "loading-11678431",
       "pills": [
         "Morbi → Siliguri · Guwahati · Patna"
       ],
@@ -20,22 +20,22 @@
       "title": "Tiles ke ==saath== yeh bhi",
       "items": [
         {
-          "photo": "sanitary-basin",
+          "photo": "sanitary-7327154",
           "t": "Sanitaryware"
         },
         {
-          "photo": "light-cartons",
+          "photo": "loading-5156696",
           "t": "Packed cartons"
         },
         {
-          "photo": "tiles-cartons",
+          "photo": "light-cartons",
           "t": "Halka maal"
         }
       ]
     },
     {
       "kind": "photo",
-      "photo": "container-lift-sunset",
+      "photo": "containers-29690177",
       "label": "02 · Fayda",
       "title": "Ek container, *ek* plan",
       "callouts": [
@@ -58,7 +58,7 @@
         {
           "t": "Maal ki list bhejiye",
           "d": "Kya hai, kitna hai, kahan se uthana hai",
-          "photo": "phone-update"
+          "photo": "docs-6814526"
         },
         {
           "t": "Hum check karte hain",
@@ -68,13 +68,13 @@
         {
           "t": "Fit ho to saath mein",
           "d": "Tiles ke saath ek hi container mein",
-          "photo": "rake-yard"
+          "photo": "rail-34425652"
         }
       ]
     },
     {
       "kind": "cta",
-      "photo": "light-cartons",
+      "photo": "sanitary-29399429",
       "label": "Morbi → Siliguri · Guwahati · Patna",
       "title": "Apna maal *batayiye*",
       "chat": [

@@ -5,16 +5,25 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from cxig.models import load_queue, validate_post, QUEUE_DIR
+from cxig.models import load_queue, validate_post, reuse_conflicts, QUEUE_DIR
 from cxig.guard import check_post
 
 TOKENS = Path("brand/tokens.json")
 
 
+def _problems(p, clashes):
+    probs = validate_post(p) + check_post(p)
+    if p.id in clashes:
+        probs.append(f"photos repeat another post within 30 days: {clashes[p.id]}")
+    return probs
+
+
 def cmd_validate(_a):
     bad = 0
-    for p in load_queue(QUEUE_DIR):
-        probs = validate_post(p) + check_post(p)
+    posts = load_queue(QUEUE_DIR)
+    clashes = reuse_conflicts(posts)
+    for p in posts:
+        probs = _problems(p, clashes)
         print(("FAIL " if probs else "ok   ") + p.id + (": " + "; ".join(probs) if probs else ""))
         bad += bool(probs)
     return 1 if bad else 0
@@ -23,10 +32,12 @@ def cmd_validate(_a):
 def cmd_render(a):
     from cxig.render import render_jpg, unsafe_slides
     tokens = json.loads(TOKENS.read_text(encoding="utf-8"))
-    for p in load_queue(QUEUE_DIR):
+    posts = load_queue(QUEUE_DIR)
+    clashes = reuse_conflicts(posts)
+    for p in posts:
         if a.id not in ("all", p.id):
             continue
-        probs = validate_post(p) + check_post(p)
+        probs = _problems(p, clashes)
         if probs:
             print(f"skip {p.id}: {'; '.join(probs)}")
             continue

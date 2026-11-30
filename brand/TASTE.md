@@ -19,6 +19,17 @@ Hinglish in Roman script. Dealer-to-dealer, calm, practical. Short lines. One id
 5. Updates bina poochhe; hiccup ho to pehle hum batate hain.
 6. Honest rail vs truck: rail is for planned bulk, not for everyone.
 
+## Two content pillars
+- **Service** (`pillar: service`, warm paper look): how our rail service works, per city and per commodity. Shows that rail exists for tiles and how easy it is.
+- **Khabar / news** (`pillar: news`, dark editorial look, header "CX KHABAR"): trade news dealers care about (Morbi industry, tile prices and supply, railways and freight policy, GST and e-way bill rules, construction demand, monsoon on NE routes). Every fact needs a source link in `sources`; if sources disagree, say so or leave the number out. End with a light service tie-in, never a hard sell.
+- Mix: about 4 service + 3 news a week, alternating, so the grid alternates paper and dark.
+
+## Photo rules (checker enforces)
+- Pick from `assets/library.json` by pillar and category. Real photos first.
+- Never the same photo twice in one post, or in two posts within 30 days.
+- At most 1 AI-generated photo (cx-site) per post.
+- Photo must match the slide's point and look Indian or neutral. No foreign rail operators or locomotives, no third-party logos as the subject.
+
 ## Visual system: "Rail Ledger"
 Editorial and calm, like a well-made trade magazine, with one hot signal colour. Distilled from the owner's references (below).
 
@@ -84,5 +95,6 @@ Flat single-colour text slides. Stock handshake or keys photos. Visible third-pa
 7. instagram.com/p/DbmpvtaFAWf: condensed two-colour headline, a clean chart visual, a 3-step icon pipeline footer.
 
 ## Lessons log
+- 2026-11-30: Owner: same photos repeated across posts; site photos are mostly AI. Built a 180-photo library by pillar and category, plus the no-repeat and AI-limit rules. Added the news pillar.
 - 2026-11-30: Cover A (full-bleed photo) chosen over B (paper + photo card).
 - 2026-11-30: v1 (flat navy/teal text slides) rejected. Too plain, no images, nothing stops the scroll. Images first, editorial system, one signal colour.

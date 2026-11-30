@@ -48,10 +48,10 @@ def test_counts_and_windows_still_allowed():
 def test_guard_reads_new_slide_fields():
     from tests.test_models import make
     for slide in [
-        {"kind": "cover", "photo": "rake-yard", "title": "x", "pills": ["Rs. 9000 only"]},
+        {"kind": "cover", "photo": "fix-a", "title": "x", "pills": ["Rs. 9000 only"]},
         {"kind": "steps", "title": "x", "steps": [{"t": "ok", "d": "100% safe"}]},
         {"kind": "cta", "title": "x", "chat": ["sabse sasta rate"]},
-        {"kind": "photo", "photo": "rake-yard", "title": "x", "callouts": [{"t": "guarantee"}]},
+        {"kind": "photo", "photo": "fix-a", "title": "x", "callouts": [{"t": "guarantee"}]},
     ]:
         p = make(slides=[slide, slide, slide])
         assert check_post(p), slide

@@ -6,8 +6,10 @@ __pycache__/
 # private ops scripts (contain Oracle tenancy OCIDs); repo will be public
 ops/
 
-# Pexels placeholders: kept local (license), CX-owned photos are committed
-assets/photos/tiles-*.jpg
-assets/photos/sanitary-*.jpg
-assets/photos/light-cartons.jpg
+# Photo library: Pexels images stay local (license); only CX-owned photos are committed
+assets/photos/*
+!assets/photos/CREDITS.md
+!assets/photos/service/
+assets/photos/service/*
+!assets/photos/service/cx-site/
 .DS_Store

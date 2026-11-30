@@ -5,8 +5,8 @@ def make(**over):
     base = dict(
         id="2026-12-01-rail-for-tiles", type="carousel", topic="rail for tiles",
         slides=[
-            {"kind": "cover", "photo": "rake-yard", "title": "Tiles ab *train* se bhi"},
-            {"kind": "photo", "photo": "factory-loading", "title": "Kaise?",
+            {"kind": "cover", "photo": "fix-a", "title": "Tiles ab *train* se bhi"},
+            {"kind": "photo", "photo": "fix-b", "title": "Kaise?",
              "callouts": [{"t": "Factory se pickup", "at": [30, 40]}, {"t": "Rail container"}]},
             {"kind": "cta", "title": "Enquiry karein", "chat": ["Order ready hai", "Ho jayega"]},
         ],
@@ -61,3 +61,23 @@ def test_validate_unknown_kind_and_missing_photo():
 
 def test_validate_ok_for_fixture():
     assert validate_post(make()) == []
+
+
+def test_validate_photo_twice_in_post():
+    errs = validate_post(make(slides=[
+        {"kind": "cover", "photo": "fix-a", "title": "a"},
+        {"kind": "photo", "photo": "fix-a", "title": "b"},
+        {"kind": "cta", "title": "c"}]))
+    assert any("used twice" in e for e in errs)
+
+def test_validate_news_needs_sources():
+    assert any("source" in e for e in validate_post(make(pillar="news")))
+    assert validate_post(make(pillar="news", sources=["https://example.com"])) == []
+
+def test_reuse_conflicts_within_30_days():
+    from cxig.models import reuse_conflicts
+    a = make(id="a", publish_date="2026-12-01")
+    b = make(id="b", publish_date="2026-12-20")
+    c = make(id="c", publish_date="2027-02-01")
+    out = reuse_conflicts([a, b, c])
+    assert out["a"] == ["fix-a", "fix-b"] and "c" not in out

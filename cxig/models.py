@@ -1,5 +1,6 @@
 import json
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, field
+from datetime import date
 from pathlib import Path
 
 VALID_TYPES = {"carousel", "reel"}
@@ -18,6 +19,13 @@ class Post:
     status: str
     publish_date: str  # YYYY-MM-DD
     ig_media_id: str | None = None
+    pillar: str = "service"  # service = how our rail service works; news = trade news for dealers
+    sources: list = field(default_factory=list)  # news only: links the facts came from
+
+
+PILLARS = {"service", "news"}
+REUSE_DAYS = 30
+MAX_AI_PHOTOS = 1  # website images are mostly AI-generated; real photos first
 
 
 def validate_post(p: Post) -> list[str]:
@@ -32,14 +40,46 @@ def validate_post(p: Post) -> list[str]:
         errs.append(f"caption must be <= 2200 chars, got {len(p.caption)}")
     if len(p.hashtags) > 30:  # Instagram API hard limit
         errs.append(f"hashtags must be <= 30, got {len(p.hashtags)}")
-    from cxig.render import KINDS, missing_photos
+    from cxig.render import KINDS, missing_photos, photo_names
     bad = sorted({s.get("kind") for s in p.slides} - KINDS) if p.type == "carousel" else []
     if bad:
         errs.append(f"unknown slide kinds {bad}")
     missing = missing_photos(p)
     if missing:
         errs.append(f"photos not found in assets/photos: {missing}")
+    if p.pillar not in PILLARS:
+        errs.append(f"pillar must be one of {sorted(PILLARS)}, got {p.pillar!r}")
+    if p.pillar == "news" and not p.sources:
+        errs.append("news posts need at least one source link")
+    used = [n for s in p.slides for n in photo_names(s)]
+    dupes = sorted({n for n in used if used.count(n) > 1})
+    if dupes:
+        errs.append(f"photo used twice in one post: {dupes}")
+    ai = sorted({n for n in used if n in _ai_photos()})
+    if len(ai) > MAX_AI_PHOTOS:
+        errs.append(f"max {MAX_AI_PHOTOS} AI-generated photo per post, got {ai}")
     return errs
+
+
+def _ai_photos() -> set:
+    lib = Path("assets/library.json")
+    if not lib.exists():
+        return set()
+    return {x["id"] for x in json.loads(lib.read_text()) if x["ai"]}
+
+
+def reuse_conflicts(posts, days=REUSE_DAYS) -> dict:
+    """post id -> photos another post already used within `days` days (feed shouldn't repeat)."""
+    from cxig.render import photo_names
+    out = {}
+    for p in posts:
+        mine = {n for s in p.slides for n in photo_names(s)}
+        d = date.fromisoformat(p.publish_date)
+        clash = {n for q in posts if q.id != p.id and abs((date.fromisoformat(q.publish_date) - d).days) < days
+                 for s in q.slides for n in photo_names(s)} & mine
+        if clash:
+            out[p.id] = sorted(clash)
+    return out
 
 
 def load_post(path) -> Post:

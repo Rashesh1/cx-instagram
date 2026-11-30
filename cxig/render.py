@@ -48,6 +48,16 @@ h1 mark,h2 mark{background:none;color:{signal}}
 .pill.alt{background:{signal};color:#fff}
 .dot{position:absolute;width:54px;height:54px;border-radius:50%;background:{signal};color:#fff;font:700 26px Inter;
   display:grid;place-items:center;border:4px solid #fff;transform:translate(-50%,-50%);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+/* news pillar: dark editorial so the feed alternates */
+.news{background-color:{night};color:{paper};background-image:linear-gradient(rgba(242,237,228,.05) 2px,transparent 2px),
+  linear-gradient(90deg,rgba(242,237,228,.05) 2px,transparent 2px)}
+.news .hdr,.news .ftr{border-color:rgba(242,237,228,.22)}
+.news .ftr .go{background:{signal};color:#fff}
+.news .step,.news .col{background:rgba(242,237,228,.07);border-color:rgba(242,237,228,.12)}
+.news .col li{border-color:rgba(242,237,228,.1)}.news .col li::before{color:{paper}}
+.news .chat{background:#1A2436}.news .bubble.us{background:#243049;color:{paper}}.news .bubble.me{color:{ink}}
+.news .card{box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.news .src{font-family:'JetBrains Mono',monospace;font-size:19px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-top:18px}
 /* cover: full-bleed photo */
 .cover-photo>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover-photo .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,22,38,.55) 0%,rgba(14,22,38,0) 26%,rgba(14,22,38,.15) 45%,rgba(14,22,38,.93) 78%)}
@@ -77,10 +87,10 @@ h1 mark,h2 mark{background:none;color:{signal}}
 .grid .card:first-child{grid-row:span 2}
 .grid .card{min-height:0}.grid .card>img.ph{position:absolute;inset:0}
 /* compare */
-.cmp{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
-.col{background:rgba(255,255,255,.78);border:2px solid rgba(18,33,63,.1);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.cmp{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.col{background:rgba(255,255,255,.78);border:2px solid rgba(18,33,63,.1);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
 .col.hi{border:3px solid {signal}}
-.col>img{flex:1;min-height:0;width:100%;object-fit:cover}
+.col>img{flex:1 1 0;min-height:0;width:100%;object-fit:cover}
 .col h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:58px;padding:22px 26px 8px}
 .col .when{font-family:'JetBrains Mono',monospace;font-size:19px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;padding:0 26px 10px}
 .col ul{list-style:none}
@@ -125,8 +135,21 @@ def photo_names(obj):
     return []
 
 
+@lru_cache(maxsize=None)
+def _photo_index() -> dict:
+    """stem -> path for every photo in the library (assets/photos/<pillar>/<cat>/<stem>.jpg)."""
+    return {p.stem: p for p in sorted(PHOTO_DIR.rglob("*.jpg"))}
+
+
+def photo_path(name):
+    p = _photo_index().get(name)
+    if p is None:
+        raise FileNotFoundError(f"photo not in library: {name}")
+    return p
+
+
 def missing_photos(post):
-    return sorted({n for s in post.slides for n in photo_names(s) if not (PHOTO_DIR / f"{n}.jpg").exists()})
+    return sorted({n for s in post.slides for n in photo_names(s) if n not in _photo_index()})
 
 
 @lru_cache(maxsize=None)
@@ -139,7 +162,7 @@ def _data_uri(path: str) -> str:
 
 
 def _ph(name):
-    return _data_uri(str(PHOTO_DIR / f"{name}.jpg"))
+    return _data_uri(str(photo_path(name)))
 
 
 def rich(s: str) -> str:
@@ -161,10 +184,10 @@ BOOKMARK = ('<svg width="22" height="26" viewBox="0 0 22 26" fill="none" stroke=
             '<path d="M2 2h18v22l-9-6-9 6z"/></svg>')
 
 
-def _frame(i, n, t, last):
+def _frame(i, n, t, last, tag):
     e = escape
     hdr = (f'<div class="hdr"><div class="brand"><img src="{_data_uri(str(LOGO))}">{e(t["brand_name"])}</div>'
-           f'<div class="meta"><span>{e(t["route_tag"])}</span><span>{i:02d}/{n:02d}</span></div></div>')
+           f'<div class="meta"><span>{e(tag)}</span><span>{i:02d}/{n:02d}</span></div></div>')
     left = e(t["cta_line"]) if last else "Save for later"
     ftr = (f'<div class="ftr"><div class="save">{BOOKMARK}<span>{left}</span></div>'
            f'<div class="go">{"↗" if last else "→"}</div></div>')
@@ -180,9 +203,9 @@ def _label(s):
     return f'<div class="label">{escape(s["label"])}</div>' if s.get("label") else ""
 
 
-def _slide(s, i, n, t):
+def _slide(s, i, n, t, pillar="service"):
     kind = s["kind"]
-    hdr, ftr = _frame(i, n, t, i == n)
+    hdr, ftr = _frame(i, n, t, i == n, t["news_tag"] if pillar == "news" else t["route_tag"])
     sub = f'<p class="sub">{rich(s["sub"])}</p>' if s.get("sub") else ""
     body = f'<p class="body">{rich(s["body"])}</p>' if s.get("body") else ""
     if kind == "cover" and s.get("variant", "photo") == "photo":
@@ -243,7 +266,10 @@ def _slide(s, i, n, t):
 
 def build_carousel_html(post, tokens) -> str:
     n = len(post.slides)
-    slides = "".join(_slide(s, i, n, tokens) for i, s in enumerate(post.slides, 1))
+    pillar = getattr(post, "pillar", "service")
+    slides = "".join(_slide(s, i, n, tokens, pillar) for i, s in enumerate(post.slides, 1))
+    if pillar == "news":  # every slide gets the dark editorial theme
+        slides = slides.replace('<div class="slide ', '<div class="slide news ')
     return (f'<!doctype html><html><head><meta charset="utf-8"><link href="{FONTS}" rel="stylesheet">'
             f'<style>{_css(tokens)}</style></head><body>{slides}</body></html>')
 

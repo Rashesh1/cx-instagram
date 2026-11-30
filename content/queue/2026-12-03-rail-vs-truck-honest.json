@@ -6,7 +6,7 @@
     {
       "kind": "cover",
       "variant": "photo",
-      "photo": "loco-guwahati",
+      "photo": "rail-33029453",
       "pills": [
         "Seedhi baat"
       ],
@@ -22,7 +22,7 @@
         {
           "name": "Truck",
           "when": "Jab jaldi ho",
-          "photo": "delivery-siliguri",
+          "photo": "trucks-40973749",
           "items": [
             "Urgent maal",
             "Chhota ya ek-baar ka load",
@@ -32,7 +32,7 @@
         {
           "name": "Rail",
           "when": "Jab plan ho",
-          "photo": "rake-fields",
+          "photo": "rail-14903856",
           "hi": true,
           "items": [
             "Planned bulk order",
@@ -44,7 +44,7 @@
     },
     {
       "kind": "photo",
-      "photo": "rake-yard",
+      "photo": "rail-12196579",
       "label": "02 · Sach",
       "title": "Rail ka matlab *planning*",
       "callouts": [
@@ -72,7 +72,7 @@
     },
     {
       "kind": "cta",
-      "photo": "rake-fields",
+      "photo": "places-37482208",
       "label": "Morbi → Siliguri · Guwahati · Patna",
       "title": "Aapke liye *kya* sahi hai?",
       "chat": [

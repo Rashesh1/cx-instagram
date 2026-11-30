@@ -16,36 +16,24 @@
     },
     {
       "kind": "photo",
-      "photo": "factory-loading",
+      "photo": "loading-35719367",
       "label": "01 · Factory pe loading",
       "title": "Container ==aapki factory== tak aata hai",
       "callouts": [
         {
-          "t": "Order ready hote hi date book",
-          "at": [
-            24,
-            30
-          ]
+          "t": "Order ready hote hi date book"
         },
         {
-          "t": "Factory pe hi loading",
-          "at": [
-            55,
-            62
-          ]
+          "t": "Factory pe hi loading"
         },
         {
-          "t": "Load hote hi container seal",
-          "at": [
-            80,
-            38
-          ]
+          "t": "Load hote hi container seal"
         }
       ]
     },
     {
       "kind": "stat",
-      "photo": "rake-fields",
+      "photo": "rail-37414663",
       "label": "02 · Rake taiyaar",
       "number": "90+",
       "unit": "containers",
@@ -62,23 +50,23 @@
         {
           "t": "E-way bill extension",
           "d": "Raste mein yeh kaam hamara",
-          "photo": "phone-update"
+          "photo": "docs-7688187"
         },
         {
           "t": "Arrival ki expected window",
           "d": "Bina poochhe update milta rahega",
-          "photo": "rake-yard"
+          "photo": "rail-15969776"
         },
         {
           "t": "Koi hiccup ho to?",
           "d": "Hum pehle aur seedha batate hain",
-          "photo": "loco-guwahati"
+          "photo": "rail-41168551"
         }
       ]
     },
     {
       "kind": "photo",
-      "photo": "delivery-siliguri",
+      "photo": "trucks-29057947",
       "label": "04 · Planned delivery",
       "title": "Aap batayein, *kab* kaunsa container",
       "pills": [
@@ -98,7 +86,7 @@
     },
     {
       "kind": "photo",
-      "photo": "sanitary-basin",
+      "photo": "tiles-40101628",
       "label": "05 · Kya-kya aata hai",
       "title": "Tiles, sanitaryware *aur* halka maal",
       "callouts": [
@@ -115,7 +103,7 @@
     },
     {
       "kind": "cta",
-      "photo": "rake-yard",
+      "photo": "places-35151735",
       "label": "Morbi → Siliguri · Guwahati · Patna",
       "title": "Aapka kaam *sirf* ek message",
       "chat": [
