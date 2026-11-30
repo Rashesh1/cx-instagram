@@ -49,7 +49,7 @@ Editorial and calm, like a well-made trade magazine, with one hot signal colour.
 - Process strip at the bottom: icon → icon → icon (refs 6 and 7).
 
 **Slide types**
-- `cover`: hook headline plus hero photo. Two variants under test: `photo` (full-bleed) and `card` (paper plus photo card).
+- `cover`: hook headline over a **full-bleed photo** with a dark gradient (owner picked this over the paper card, 2026-11-30). The `card` variant exists but isn't the default.
 - `stat`: giant number (Anton about 300px) plus one line, with a small photo.
 - `steps`: numbered timeline rows, each with a thumbnail.
 - `photo`: one strong photo card with 2–3 numbered callouts.
@@ -84,4 +84,5 @@ Flat single-colour text slides. Stock handshake or keys photos. Visible third-pa
 7. instagram.com/p/DbmpvtaFAWf: condensed two-colour headline, a clean chart visual, a 3-step icon pipeline footer.
 
 ## Lessons log
+- 2026-11-30: Cover A (full-bleed photo) chosen over B (paper + photo card).
 - 2026-11-30: v1 (flat navy/teal text slides) rejected. Too plain, no images, nothing stops the scroll. Images first, editorial system, one signal colour.

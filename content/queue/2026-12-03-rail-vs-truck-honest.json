@@ -1,54 +1,78 @@
 {
   "id": "2026-12-03-rail-vs-truck-honest",
-  "topic": "honest rail vs truck",
+  "topic": "honest rail vs truck: who each one is for",
   "publish_date": "2026-12-03",
   "slides": [
     {
       "kind": "cover",
-      "title": "Rail ya truck: kaun kiske liye?"
+      "variant": "photo",
+      "photo": "loco-guwahati",
+      "pills": ["Seedhi baat"],
+      "label": "Tile dealers ka sawaal",
+      "title": "Rail ya truck?\n*Kiske liye* kya?",
+      "sub": "Dono ki apni jagah hai. Aapke maal ke hisaab se chuniye."
     },
     {
-      "kind": "info",
-      "title": "Truck kab theek hai",
-      "bullets": [
-        "Turant chahiye",
-        "Chhota ya kam maal",
-        "Last-minute order"
+      "kind": "compare",
+      "label": "01 · Farak",
+      "title": "Kab kya ==theek== hai",
+      "cols": [
+        {
+          "name": "Truck",
+          "when": "Jab jaldi ho",
+          "photo": "delivery-siliguri",
+          "items": ["Urgent maal", "Chhota ya ek-baar ka load", "Raste ka zyada samay nahi"]
+        },
+        {
+          "name": "Rail",
+          "when": "Jab plan ho",
+          "photo": "rake-fields",
+          "hi": true,
+          "items": ["Planned bulk order", "Factory pe seal, godown pe khule", "E-way bill aur updates hamare"]
+        }
       ]
     },
     {
-      "kind": "info",
-      "title": "Rail kab theek hai",
-      "bullets": [
-        "Bulk maal",
-        "Pehle se planning",
-        "Ek hi coordinator se door-to-door"
+      "kind": "photo",
+      "photo": "rake-yard",
+      "label": "02 · Sach",
+      "title": "Rail ka matlab *planning*",
+      "callouts": [
+        {"t": "Rake bharne ka samay lagta hai"},
+        {"t": "Delivery ki window milti hai, fixed date nahi"},
+        {"t": "Isliye order pehle se plan karein"}
       ]
     },
     {
-      "kind": "info",
-      "title": "Hum kya alag karte hain",
-      "body": "Hum rail ke saath jo kuch hota hai woh sambhalte hain: pickup, loading, documents, delivery. Aap ko baar-baar poochna nahi padta."
-    },
-    {
-      "kind": "info",
-      "title": "Seedhi baat",
-      "body": "Rail sabke liye nahi hai. Agar aapke liye truck behtar hai, to hum wahi bataayenge."
+      "kind": "stat",
+      "photo": "factory-loading",
+      "label": "03 · Rail mein khaas",
+      "number": "1",
+      "unit": "seal",
+      "title": "Factory se *godown* tak",
+      "pills": ["Beech mein koi khol-band nahi"]
     },
     {
       "kind": "cta",
-      "title": "Pehle apna plan bataiye",
-      "body": "Phir hum sahi raasta batayenge."
+      "photo": "rake-fields",
+      "label": "Morbi → Siliguri · Guwahati · Patna",
+      "title": "Aapke liye *kya* sahi hai?",
+      "chat": [
+        "Har mahine 3-4 container ka order hota hai. Rail theek rahega?",
+        "Baat karte hain. Agar aapke liye truck behtar hua, to wahi batayenge."
+      ]
     }
   ],
-  "caption": "Rail aur truck dono ki apni jagah hai. Bulk aur planned maal ke liye rail, turant ke liye truck. Apna case batayiye, hum seedhi salah denge.",
+  "caption": "Rail ya truck? Seedhi baat.\n\nUrgent ya chhota load ho to truck. Plan karke bulk mangwate hain to rail: container factory pe seal hota hai, aapke godown pe hi khulta hai, aur raste ka e-way bill aur updates hum sambhalte hain.\n\nRail mein planning lagti hai, isliye delivery ki window milti hai, fixed date nahi. Apna case batayiye, jo sahi ho wahi salah denge. Bio ka WhatsApp link use karein.",
   "hashtags": [
     "#railfreight",
     "#truckvsrail",
     "#morbitiles",
     "#tilesdealer",
-    "#logistics",
-    "#containerexpress"
+    "#siliguri",
+    "#guwahati",
+    "#patna",
+    "#containerxpress"
   ],
   "type": "carousel",
   "status": "draft",

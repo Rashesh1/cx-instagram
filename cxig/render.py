@@ -72,6 +72,21 @@ h1 mark,h2 mark{background:none;color:{signal}}
 .stat .num{font-family:Anton;font-size:300px;line-height:.9;color:{signal};margin-top:10px}
 .stat .unit{font-family:'Instrument Serif';font-style:italic;font-size:64px;margin-left:12px;color:{ink}}
 .stat .card{flex:1;margin-top:32px}
+/* grid */
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:20px;margin-top:34px}
+.grid .card:first-child{grid-row:span 2}
+.grid .card{min-height:0}.grid .card>img.ph{position:absolute;inset:0}
+/* compare */
+.cmp{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.col{background:rgba(255,255,255,.78);border:2px solid rgba(18,33,63,.1);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.col.hi{border:3px solid {signal}}
+.col>img{flex:1;min-height:0;width:100%;object-fit:cover}
+.col h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:58px;padding:22px 26px 8px}
+.col .when{font-family:'JetBrains Mono',monospace;font-size:19px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;padding:0 26px 10px}
+.col ul{list-style:none}
+.col li{font-size:31px;line-height:1.3;font-weight:600;padding:15px 26px;border-top:2px solid rgba(18,33,63,.08);display:flex;gap:14px}
+.col li::before{content:'→';color:{ink};opacity:.5;flex:none}
+.col.hi li::before{color:{signal};opacity:1}
 /* cta */
 .chat{margin-top:40px;background:#fff;border-radius:28px;box-shadow:0 24px 60px rgba(18,33,63,.18);padding:30px;display:flex;flex-direction:column;gap:18px}
 .chat .who{font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
@@ -83,7 +98,7 @@ h1 mark,h2 mark{background:none;color:{signal}}
   font-family:'JetBrains Mono',monospace;font-weight:700;font-size:26px;letter-spacing:.12em;text-transform:uppercase;padding:22px 30px;border-radius:999px}
 """
 
-KINDS = {"cover", "photo", "steps", "stat", "cta"}
+KINDS = {"cover", "photo", "steps", "stat", "grid", "compare", "cta"}
 _NON_TEXT = {"kind", "variant", "photo", "at"}
 
 
@@ -100,10 +115,14 @@ def text_values(obj):
                 yield from text_values(v)
 
 
-def photo_names(slide):
-    names = [slide["photo"]] if slide.get("photo") else []
-    names += [s["photo"] for s in slide.get("steps", []) if s.get("photo")]
-    return names
+def photo_names(obj):
+    """Every photo name used anywhere in a slide (steps, grid items, compare columns)."""
+    if isinstance(obj, dict):
+        own = [obj["photo"]] if obj.get("photo") else []
+        return own + [n for k, v in obj.items() if k != "photo" for n in photo_names(v)]
+    if isinstance(obj, list):
+        return [n for x in obj for n in photo_names(x)]
+    return []
 
 
 def missing_photos(post):
@@ -196,6 +215,20 @@ def _slide(s, i, n, t):
         card = f'<div class="card"><img class="ph" src="{_ph(s["photo"])}"><div class="pills">{_pills(s)}</div></div>' if s.get("photo") else ""
         return (f'<div class="slide stat">{hdr}<div class="content">{_label(s)}<div class="num">{escape(s["number"])}{unit}</div>'
                 f'<h2>{rich(s["title"])}</h2>{body}{card}</div>{ftr}</div>')
+    if kind == "grid":
+        cells = "".join(f'<div class="card"><img class="ph" src="{_ph(g["photo"])}"><div class="pills">'
+                        f'<span class="pill">{escape(g["t"])}</span></div></div>' for g in s["items"])
+        return (f'<div class="slide grid-s">{hdr}<div class="content">{_label(s)}<h2>{rich(s["title"])}</h2>'
+                f'<div class="grid">{cells}</div></div>{ftr}</div>')
+    if kind == "compare":
+        cols = ""
+        for c in s["cols"]:
+            img = f'<img src="{_ph(c["photo"])}">' if c.get("photo") else ""
+            when = f'<div class="when">{escape(c["when"])}</div>' if c.get("when") else ""
+            items = "".join(f"<li>{escape(x)}</li>" for x in c["items"])
+            cols += f'<div class="col{" hi" if c.get("hi") else ""}">{img}<h3>{escape(c["name"])}</h3>{when}<ul>{items}</ul></div>'
+        return (f'<div class="slide compare">{hdr}<div class="content">{_label(s)}<h2>{rich(s["title"])}</h2>'
+                f'<div class="cmp">{cols}</div></div>{ftr}</div>')
     if kind == "cta":
         chat = ""
         if s.get("chat"):
@@ -218,7 +251,7 @@ def build_carousel_html(post, tokens) -> str:
 # A slide fails if visible text leaves the edge margin or the content box overflows.
 _SAFE_JS = """(edge) => [...document.querySelectorAll('.slide')].map((s, i) => {
   const o = s.getBoundingClientRect();
-  const out = [...s.querySelectorAll('h1,h2,p,.label,.pill,.c,.step,.bubble,.num,.go-line,.hdr,.ftr')].some(e => {
+  const out = [...s.querySelectorAll('h1,h2,h3,p,li,.label,.pill,.c,.step,.bubble,.num,.go-line,.hdr,.ftr')].some(e => {
     const r = e.getBoundingClientRect();
     return r.left - o.left < edge - 1 || o.right - r.right < edge - 1 || r.top - o.top < 40 || o.bottom - r.bottom < 40; });
   const c = s.querySelector('.content'), cr = c && c.getBoundingClientRect();

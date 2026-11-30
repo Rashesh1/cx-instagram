@@ -1,51 +1,69 @@
 {
   "id": "2026-12-02-tiles-ke-upar-halka-maal",
-  "topic": "add-on light cargo on top of tile container",
+  "topic": "light goods can travel along with tiles in the same container",
   "publish_date": "2026-12-02",
   "slides": [
     {
       "kind": "cover",
-      "title": "Tiles ke upar aur kya bheja ja sakta hai?"
+      "variant": "photo",
+      "photo": "factory-loading",
+      "pills": ["Morbi → Siliguri · Guwahati · Patna"],
+      "label": "Tile dealers ke liye kaam ki baat",
+      "title": "Tiles ke saath\n*aur kya* aa sakta hai?",
+      "sub": "Ek hi container. Ek hi coordination."
     },
     {
-      "kind": "info",
-      "title": "Container mein jagah bachti hai",
-      "body": "Tiles bhaari hote hain, isliye container mein upar ki jagah aksar khaali reh jaati hai. Wahan halka maal aa sakta hai."
-    },
-    {
-      "kind": "info",
-      "title": "Kya-kya ja sakta hai",
-      "bullets": [
-        "Sanitaryware",
-        "Cardboard boxes",
-        "Disposable cutlery",
-        "Dusre halke samaan"
+      "kind": "grid",
+      "label": "01 · Saath mein kya-kya",
+      "title": "Tiles ke ==saath== yeh bhi",
+      "items": [
+        {"photo": "sanitary-basin", "t": "Sanitaryware"},
+        {"photo": "light-cartons", "t": "Packed cartons"},
+        {"photo": "tiles-cartons", "t": "Halka maal"}
       ]
     },
     {
-      "kind": "info",
-      "title": "Fayda kya hai",
-      "body": "Ek hi container, ek hi coordination. Aapko alag se doosra transport dhoondhna nahi padta."
+      "kind": "photo",
+      "photo": "container-lift-sunset",
+      "label": "02 · Fayda",
+      "title": "Ek container, *ek* plan",
+      "callouts": [
+        {"t": "Alag transport dhoondhna nahi"},
+        {"t": "Ek hi pickup, ek hi delivery"},
+        {"t": "Updates bhi ek hi jagah se"}
+      ]
     },
     {
-      "kind": "info",
-      "title": "Dhyan rakhne wali baat",
-      "body": "Yeh maal ki kism aur container ki jagah par depend karta hai. Pehle enquiry karein, hum bata denge ki aapka maal fit hoga ya nahi."
+      "kind": "steps",
+      "label": "03 · Kaise pata chalega",
+      "title": "Fit hoga ya *nahi*?",
+      "steps": [
+        {"t": "Maal ki list bhejiye", "d": "Kya hai, kitna hai, kahan se uthana hai", "photo": "phone-update"},
+        {"t": "Hum check karte hain", "d": "Maal ki kism aur container ki jagah dekh kar", "photo": "tiles-store"},
+        {"t": "Fit ho to saath mein", "d": "Tiles ke saath ek hi container mein", "photo": "rake-yard"}
+      ]
     },
     {
       "kind": "cta",
-      "title": "Apna maal batayiye",
-      "body": "Hum dekhenge ki tiles ke saath kya jud sakta hai."
+      "photo": "light-cartons",
+      "label": "Morbi → Siliguri · Guwahati · Patna",
+      "title": "Apna maal *batayiye*",
+      "chat": [
+        "Tiles ke saath kuch carton cutlery bhi bhejna hai. Ho jayega?",
+        "Details bhej dijiye. Fit hone ka check karke turant batate hain."
+      ]
     }
   ],
-  "caption": "Tiles ke container mein upar ki jagah ka use halke maal ke liye ho sakta hai: sanitaryware, cartons, disposable cutlery aur aur bhi. Fit hoga ya nahi, enquiry par batayenge.",
+  "caption": "Tiles ke container mein sirf tiles hi nahi.\n\nSanitaryware, packed cartons, disposable cutlery jaisa halka maal bhi tiles ke saath aa sakta hai. Ek hi container, ek hi coordination, aapko alag transport dhoondhna nahi padta.\n\nFit hoga ya nahi, yeh maal ki kism aur jagah par depend karta hai. Details bhejiye, hum check karke batayenge. Bio ka WhatsApp link use karein.",
   "hashtags": [
     "#morbitiles",
     "#sanitaryware",
-    "#railfreight",
     "#tilesdealer",
-    "#logistics",
-    "#containerexpress"
+    "#railfreight",
+    "#siliguri",
+    "#guwahati",
+    "#patna",
+    "#containerxpress"
   ],
   "type": "carousel",
   "status": "draft",
