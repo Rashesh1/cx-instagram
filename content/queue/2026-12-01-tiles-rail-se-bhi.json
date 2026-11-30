@@ -7,7 +7,9 @@
       "kind": "cover",
       "variant": "photo",
       "photo": "container-lift-sunset",
-      "pills": ["Morbi → Siliguri · Guwahati · Patna"],
+      "pills": [
+        "Morbi → Siliguri · Guwahati · Patna"
+      ],
       "label": "Tile dealers, yeh jaan lijiye",
       "title": "Factory pe seal.\n*Godown* pe hi khulega.",
       "sub": "Morbi ke tiles ab railway container se bhi aate hain."
@@ -18,9 +20,27 @@
       "label": "01 · Factory pe loading",
       "title": "Container ==aapki factory== tak aata hai",
       "callouts": [
-        {"t": "Order ready hote hi date book", "at": [24, 30]},
-        {"t": "Factory pe hi loading", "at": [55, 62]},
-        {"t": "Load hote hi container seal", "at": [80, 38]}
+        {
+          "t": "Order ready hote hi date book",
+          "at": [
+            24,
+            30
+          ]
+        },
+        {
+          "t": "Factory pe hi loading",
+          "at": [
+            55,
+            62
+          ]
+        },
+        {
+          "t": "Load hote hi container seal",
+          "at": [
+            80,
+            38
+          ]
+        }
       ]
     },
     {
@@ -30,16 +50,30 @@
       "number": "90+",
       "unit": "containers",
       "title": "Ek poori rake, *ek saath*",
-      "pills": ["Morbi depot se seedha"]
+      "pills": [
+        "Morbi depot se seedha"
+      ]
     },
     {
       "kind": "steps",
       "label": "03 · Raste mein",
       "title": "Aap bas *intezaar* karein",
       "steps": [
-        {"t": "E-way bill extension", "d": "Raste mein yeh kaam hamara", "photo": "phone-update"},
-        {"t": "Arrival ki expected window", "d": "Bina poochhe update milta rahega", "photo": "rake-yard"},
-        {"t": "Koi hiccup ho to?", "d": "Hum pehle aur seedha batate hain", "photo": "loco-guwahati"}
+        {
+          "t": "E-way bill extension",
+          "d": "Raste mein yeh kaam hamara",
+          "photo": "phone-update"
+        },
+        {
+          "t": "Arrival ki expected window",
+          "d": "Bina poochhe update milta rahega",
+          "photo": "rake-yard"
+        },
+        {
+          "t": "Koi hiccup ho to?",
+          "d": "Hum pehle aur seedha batate hain",
+          "photo": "loco-guwahati"
+        }
       ]
     },
     {
@@ -47,11 +81,19 @@
       "photo": "delivery-siliguri",
       "label": "04 · Planned delivery",
       "title": "Aap batayein, *kab* kaunsa container",
-      "pills": ["Seal yahin khulta hai"],
+      "pills": [
+        "Seal yahin khulta hai"
+      ],
       "callouts": [
-        {"t": "Aapke unloading ke hisaab se planning"},
-        {"t": "Seedha aapke godown tak"},
-        {"t": "Aapki taraf se koi bhaag-daud nahi"}
+        {
+          "t": "Aapke unloading ke hisaab se planning"
+        },
+        {
+          "t": "Seedha aapke godown tak"
+        },
+        {
+          "t": "Aapki taraf se koi bhaag-daud nahi"
+        }
       ]
     },
     {
@@ -60,9 +102,15 @@
       "label": "05 · Kya-kya aata hai",
       "title": "Tiles, sanitaryware *aur* halka maal",
       "callouts": [
-        {"t": "Tiles: hamara main kaam"},
-        {"t": "Sanitaryware bhi"},
-        {"t": "Halka maal tiles ke saath"}
+        {
+          "t": "Tiles: hamara main kaam"
+        },
+        {
+          "t": "Sanitaryware bhi"
+        },
+        {
+          "t": "Halka maal tiles ke saath"
+        }
       ]
     },
     {
@@ -88,6 +136,6 @@
     "#containerxpress"
   ],
   "type": "carousel",
-  "status": "draft",
+  "status": "approved",
   "ig_media_id": null
 }

@@ -7,7 +7,9 @@
       "kind": "cover",
       "variant": "photo",
       "photo": "loco-guwahati",
-      "pills": ["Seedhi baat"],
+      "pills": [
+        "Seedhi baat"
+      ],
       "label": "Tile dealers ka sawaal",
       "title": "Rail ya truck?\n*Kiske liye* kya?",
       "sub": "Dono ki apni jagah hai. Aapke maal ke hisaab se chuniye."
@@ -21,14 +23,22 @@
           "name": "Truck",
           "when": "Jab jaldi ho",
           "photo": "delivery-siliguri",
-          "items": ["Urgent maal", "Chhota ya ek-baar ka load", "Raste ka zyada samay nahi"]
+          "items": [
+            "Urgent maal",
+            "Chhota ya ek-baar ka load",
+            "Raste ka zyada samay nahi"
+          ]
         },
         {
           "name": "Rail",
           "when": "Jab plan ho",
           "photo": "rake-fields",
           "hi": true,
-          "items": ["Planned bulk order", "Factory pe seal, godown pe khule", "E-way bill aur updates hamare"]
+          "items": [
+            "Planned bulk order",
+            "Factory pe seal, godown pe khule",
+            "E-way bill aur updates hamare"
+          ]
         }
       ]
     },
@@ -38,9 +48,15 @@
       "label": "02 · Sach",
       "title": "Rail ka matlab *planning*",
       "callouts": [
-        {"t": "Rake bharne ka samay lagta hai"},
-        {"t": "Delivery ki window milti hai, fixed date nahi"},
-        {"t": "Isliye order pehle se plan karein"}
+        {
+          "t": "Rake bharne ka samay lagta hai"
+        },
+        {
+          "t": "Delivery ki window milti hai, fixed date nahi"
+        },
+        {
+          "t": "Isliye order pehle se plan karein"
+        }
       ]
     },
     {
@@ -50,7 +66,9 @@
       "number": "1",
       "unit": "seal",
       "title": "Factory se *godown* tak",
-      "pills": ["Beech mein koi khol-band nahi"]
+      "pills": [
+        "Beech mein koi khol-band nahi"
+      ]
     },
     {
       "kind": "cta",
@@ -75,6 +93,6 @@
     "#containerxpress"
   ],
   "type": "carousel",
-  "status": "draft",
+  "status": "approved",
   "ig_media_id": null
 }

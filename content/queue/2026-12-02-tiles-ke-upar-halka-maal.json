@@ -7,7 +7,9 @@
       "kind": "cover",
       "variant": "photo",
       "photo": "factory-loading",
-      "pills": ["Morbi → Siliguri · Guwahati · Patna"],
+      "pills": [
+        "Morbi → Siliguri · Guwahati · Patna"
+      ],
       "label": "Tile dealers ke liye kaam ki baat",
       "title": "Tiles ke saath\n*aur kya* aa sakta hai?",
       "sub": "Ek hi container. Ek hi coordination."
@@ -17,9 +19,18 @@
       "label": "01 · Saath mein kya-kya",
       "title": "Tiles ke ==saath== yeh bhi",
       "items": [
-        {"photo": "sanitary-basin", "t": "Sanitaryware"},
-        {"photo": "light-cartons", "t": "Packed cartons"},
-        {"photo": "tiles-cartons", "t": "Halka maal"}
+        {
+          "photo": "sanitary-basin",
+          "t": "Sanitaryware"
+        },
+        {
+          "photo": "light-cartons",
+          "t": "Packed cartons"
+        },
+        {
+          "photo": "tiles-cartons",
+          "t": "Halka maal"
+        }
       ]
     },
     {
@@ -28,9 +39,15 @@
       "label": "02 · Fayda",
       "title": "Ek container, *ek* plan",
       "callouts": [
-        {"t": "Alag transport dhoondhna nahi"},
-        {"t": "Ek hi pickup, ek hi delivery"},
-        {"t": "Updates bhi ek hi jagah se"}
+        {
+          "t": "Alag transport dhoondhna nahi"
+        },
+        {
+          "t": "Ek hi pickup, ek hi delivery"
+        },
+        {
+          "t": "Updates bhi ek hi jagah se"
+        }
       ]
     },
     {
@@ -38,9 +55,21 @@
       "label": "03 · Kaise pata chalega",
       "title": "Fit hoga ya *nahi*?",
       "steps": [
-        {"t": "Maal ki list bhejiye", "d": "Kya hai, kitna hai, kahan se uthana hai", "photo": "phone-update"},
-        {"t": "Hum check karte hain", "d": "Maal ki kism aur container ki jagah dekh kar", "photo": "tiles-store"},
-        {"t": "Fit ho to saath mein", "d": "Tiles ke saath ek hi container mein", "photo": "rake-yard"}
+        {
+          "t": "Maal ki list bhejiye",
+          "d": "Kya hai, kitna hai, kahan se uthana hai",
+          "photo": "phone-update"
+        },
+        {
+          "t": "Hum check karte hain",
+          "d": "Maal ki kism aur container ki jagah dekh kar",
+          "photo": "tiles-store"
+        },
+        {
+          "t": "Fit ho to saath mein",
+          "d": "Tiles ke saath ek hi container mein",
+          "photo": "rake-yard"
+        }
       ]
     },
     {
@@ -66,6 +95,6 @@
     "#containerxpress"
   ],
   "type": "carousel",
-  "status": "draft",
+  "status": "approved",
   "ig_media_id": null
 }
