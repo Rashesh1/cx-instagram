@@ -8,7 +8,9 @@
       "kind": "cover",
       "variant": "photo",
       "photo": "industry-17585996",
-      "pills": ["CX Report · Morbi"],
+      "pills": [
+        "CX Report · Morbi"
+      ],
       "label": "March se November tak",
       "title": "Morbi fuel crisis.\n*Ab* kahan hai?",
       "sub": "Poori kahani 6 slides mein. Save karke rakhiye."
@@ -18,11 +20,32 @@
       "label": "01 · Kab kya hua",
       "title": "9 mahine, *5* mod",
       "stops": [
-        {"when": "Shuruaat March", "t": "Propane ruka, gas kam", "d": "West Asia war ke baad supply par asar"},
-        {"when": "Mid March", "t": "400+ units band", "d": "Pehle 3 hafte ke liye, phir aage badha"},
-        {"when": "April se May", "t": "Dheere dheere restart", "d": "Gas wapas aayi, par mehngi"},
-        {"when": "1 June", "t": "Tiles ke daam badhe", "d": "Reports: lagbhag 10 se 20%"},
-        {"when": "Oct se Nov", "t": "Propane wapas, laagat upar", "d": "Zyada units propane par chal rahi hain", "now": true}
+        {
+          "when": "Shuruaat March",
+          "t": "Propane ruka, gas kam",
+          "d": "West Asia war ke baad supply par asar"
+        },
+        {
+          "when": "Mid March",
+          "t": "400+ units band",
+          "d": "Pehle 3 hafte ke liye, phir aage badha"
+        },
+        {
+          "when": "April se May",
+          "t": "Dheere dheere restart",
+          "d": "Gas wapas aayi, par mehngi"
+        },
+        {
+          "when": "1 June",
+          "t": "Tiles ke daam badhe",
+          "d": "Reports: lagbhag 10 se 20%"
+        },
+        {
+          "when": "Oct se Nov",
+          "t": "Propane wapas, laagat upar",
+          "d": "Zyada units propane par chal rahi hain",
+          "now": true
+        }
       ]
     },
     {
@@ -32,7 +55,9 @@
       "number": "400+",
       "unit": "units",
       "title": "Mid March mein *ek saath* band",
-      "pills": ["3 hafte ka faisla, lamba chala"]
+      "pills": [
+        "3 hafte ka faisla, lamba chala"
+      ]
     },
     {
       "kind": "photo",
@@ -40,9 +65,15 @@
       "label": "03 · Aaj ka haal",
       "title": "Factories chalu, ==laagat== nahi utri",
       "callouts": [
-        {"t": "Production wapas chal raha hai"},
-        {"t": "Fuel crisis se pehle se mehnga"},
-        {"t": "Gas aur propane ke daam abhi bhi badal rahe hain"}
+        {
+          "t": "Production wapas chal raha hai"
+        },
+        {
+          "t": "Fuel crisis se pehle se mehnga"
+        },
+        {
+          "t": "Gas aur propane ke daam abhi bhi badal rahe hain"
+        }
       ]
     },
     {
@@ -50,9 +81,21 @@
       "label": "04 · Aapke liye matlab",
       "title": "Daam aur supply, dono *plan* karein",
       "steps": [
-        {"t": "Order pehle lock karein", "d": "Rate revision se pehle quantity confirm", "photo": "market-12917478"},
-        {"t": "Ready date factory se likhwa lein", "d": "Order book lambi chal sakti hai", "photo": "docs-7680681"},
-        {"t": "Transport bhi saath mein tay karein", "d": "Last minute mein option kam milte hain", "photo": "loading-30824313"}
+        {
+          "t": "Order pehle lock karein",
+          "d": "Rate revision se pehle quantity confirm",
+          "photo": "market-12917478"
+        },
+        {
+          "t": "Ready date factory se likhwa lein",
+          "d": "Order book lambi chal sakti hai",
+          "photo": "docs-7680681"
+        },
+        {
+          "t": "Transport bhi saath mein tay karein",
+          "d": "Last minute mein option kam milte hain",
+          "photo": "loading-30824313"
+        }
       ]
     },
     {
@@ -85,6 +128,6 @@
     "https://www.tradingview.com/news/moodys:37042fb9ad802:0-propane-is-back-in-morbi-but-rising-prices-cloud-ceramic-makers-recovery/"
   ],
   "type": "carousel",
-  "status": "draft",
+  "status": "approved",
   "ig_media_id": null
 }
