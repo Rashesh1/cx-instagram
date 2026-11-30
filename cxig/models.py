@@ -32,6 +32,13 @@ def validate_post(p: Post) -> list[str]:
         errs.append(f"caption must be <= 2200 chars, got {len(p.caption)}")
     if len(p.hashtags) > 30:  # Instagram API hard limit
         errs.append(f"hashtags must be <= 30, got {len(p.hashtags)}")
+    from cxig.render import KINDS, missing_photos
+    bad = sorted({s.get("kind") for s in p.slides} - KINDS) if p.type == "carousel" else []
+    if bad:
+        errs.append(f"unknown slide kinds {bad}")
+    missing = missing_photos(p)
+    if missing:
+        errs.append(f"photos not found in assets/photos: {missing}")
     return errs
 
 

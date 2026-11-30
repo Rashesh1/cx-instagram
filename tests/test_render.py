@@ -11,13 +11,14 @@ def test_html_has_one_slide_per_slide():
 
 def test_html_escapes_text():
     p = make(slides=[
-        {"kind": "cover", "title": "A <b>&</b> B"},
-        {"kind": "info", "title": "x"}, {"kind": "cta", "title": "y"}])
-    assert "A &lt;b&gt;&amp;&lt;/b&gt; B" in build_carousel_html(p, TOKENS)
+        {"kind": "cover", "photo": "rake-yard", "title": "A <b>&</b> *B*"},
+        {"kind": "steps", "title": "x", "steps": [{"t": "<i>"}]}, {"kind": "cta", "title": "y"}])
+    html = build_carousel_html(p, TOKENS)
+    assert "A &lt;b&gt;&amp;&lt;/b&gt; <em>B</em>" in html and "&lt;i&gt;" in html
 
 def test_html_counter_and_brand():
     html = build_carousel_html(make(), TOKENS)
-    assert "2/3" in html and "CONTAINER EXPRESS" in html
+    assert "02/03" in html and TOKENS["brand_name"] in html
 
 def test_cta_line_in_cta_slide():
     assert TOKENS["cta_line"] in build_carousel_html(make(), TOKENS)
@@ -33,8 +34,8 @@ def test_jpg_valid(tmp_path):
 def test_safe_zone_flags_overflowing_slide():
     from cxig.render import unsafe_slides
     long = make(slides=[
-        {"kind": "cover", "title": "Short"},
-        {"kind": "info", "title": "Too much", "bullets": [f"Bullet number {i} with words" for i in range(14)]},
+        {"kind": "cover", "photo": "rake-yard", "title": "Short"},
+        {"kind": "steps", "title": "Too much", "steps": [{"t": f"Step number {i} with words", "d": "more"} for i in range(14)]},
         {"kind": "cta", "title": "Ok"}])
     assert unsafe_slides(long, TOKENS) == [2]
 
@@ -42,3 +43,8 @@ def test_safe_zone_flags_overflowing_slide():
 def test_safe_zone_passes_normal_post():
     from cxig.render import unsafe_slides
     assert unsafe_slides(make(), TOKENS) == []
+
+
+def test_rich_markup():
+    from cxig.render import rich
+    assert rich("a *b* ==c==\nd") == "a <em>b</em> <mark>c</mark><br>d"

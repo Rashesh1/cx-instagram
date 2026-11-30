@@ -1,57 +1,91 @@
 {
   "id": "2026-12-01-tiles-rail-se-bhi",
-  "topic": "rail freight exists for tiles",
+  "topic": "sealed container journey: Morbi factory to dealer godown by rail",
   "publish_date": "2026-12-01",
   "slides": [
     {
       "kind": "cover",
-      "title": "Morbi ke tiles ab railway se bhi aa sakte hain"
+      "variant": "photo",
+      "photo": "container-lift-sunset",
+      "pills": ["Morbi → Siliguri · Guwahati · Patna"],
+      "label": "Tile dealers, yeh jaan lijiye",
+      "title": "Factory pe seal.\n*Godown* pe hi khulega.",
+      "sub": "Morbi ke tiles ab railway container se bhi aate hain."
     },
     {
-      "kind": "info",
-      "title": "Zyada log yeh jaante hi nahi",
-      "body": "Tiles ke liye aam taur par truck hi socha jaata hai. Par bulk maal ke liye rail ek seedha aur planned raasta hai."
-    },
-    {
-      "kind": "info",
-      "title": "Kaise kaam karta hai",
-      "bullets": [
-        "Morbi factory se maal pickup",
-        "Railway container mein loading",
-        "Train se aapke shehar tak",
-        "Wahan se aapke godown tak delivery"
+      "kind": "photo",
+      "photo": "factory-loading",
+      "label": "01 · Factory pe loading",
+      "title": "Container ==aapki factory== tak aata hai",
+      "callouts": [
+        {"t": "Order ready hote hi date book", "at": [24, 30]},
+        {"t": "Factory pe hi loading", "at": [55, 62]},
+        {"t": "Load hote hi container seal", "at": [80, 38]}
       ]
     },
     {
-      "kind": "info",
-      "title": "Aapko kya milta hai",
-      "bullets": [
-        "Door-to-door, ek hi jagah se coordination",
-        "GST invoice aur saare documents",
-        "Har 3-4 din mein status update",
-        "Deri ho to hum pehle bataate hain"
+      "kind": "stat",
+      "photo": "rake-fields",
+      "label": "02 · Rake taiyaar",
+      "number": "90+",
+      "unit": "containers",
+      "title": "Ek poori rake, *ek saath*",
+      "pills": ["Morbi depot se seedha"]
+    },
+    {
+      "kind": "steps",
+      "label": "03 · Raste mein",
+      "title": "Aap bas *intezaar* karein",
+      "steps": [
+        {"t": "E-way bill extension", "d": "Raste mein yeh kaam hamara", "photo": "phone-update"},
+        {"t": "Arrival ki expected window", "d": "Bina poochhe update milta rahega", "photo": "rake-yard"},
+        {"t": "Koi hiccup ho to?", "d": "Hum pehle aur seedha batate hain", "photo": "loco-guwahati"}
       ]
     },
     {
-      "kind": "info",
-      "title": "Kiske liye theek hai",
-      "body": "Jo dealer pehle se plan karke bulk mein maal mangwate hain. Jinhe turant chahiye, unke liye hum seedhi baat batayenge."
+      "kind": "photo",
+      "photo": "delivery-siliguri",
+      "label": "04 · Planned delivery",
+      "title": "Aap batayein, *kab* kaunsa container",
+      "pills": ["Seal yahin khulta hai"],
+      "callouts": [
+        {"t": "Aapke unloading ke hisaab se planning"},
+        {"t": "Seedha aapke godown tak"},
+        {"t": "Aapki taraf se koi bhaag-daud nahi"}
+      ]
+    },
+    {
+      "kind": "photo",
+      "photo": "sanitary-basin",
+      "label": "05 · Kya-kya aata hai",
+      "title": "Tiles, sanitaryware *aur* halka maal",
+      "callouts": [
+        {"t": "Tiles: hamara main kaam"},
+        {"t": "Sanitaryware bhi"},
+        {"t": "Halka maal tiles ke saath"}
+      ]
     },
     {
       "kind": "cta",
-      "title": "Apne route ke baare mein poochiye",
-      "body": "Siliguri, Patna, Guwahati aur aas-paas ke shehar."
+      "photo": "rake-yard",
+      "label": "Morbi → Siliguri · Guwahati · Patna",
+      "title": "Aapka kaam *sirf* ek message",
+      "chat": [
+        "Bhaiya, Morbi se 2 container mangwane hain. Order ready hai.",
+        "Ho jayega. Factory ka naam aur contact bhej dijiye. Baaki hum sambhal lenge."
+      ]
     }
   ],
-  "caption": "Morbi ke tiles ab railway se bhi aa sakte hain. Door-to-door, GST invoice ke saath, aur har 3-4 din mein update. Apne shehar ke liye poochna ho to bio ka WhatsApp link use karein.",
+  "caption": "Morbi ke tiles ab railway container se bhi aate hain.\n\nFactory pe hi loading, wahin seal. Rake bharte hi aapke shehar ki taraf. Raste mein e-way bill, updates aur planning hamari zimmedari. Container aapke godown pe hi khulta hai.\n\nSiliguri, Guwahati, Patna aur aas-paas ke dealers: apne route ke liye bio ka WhatsApp link use karein.",
   "hashtags": [
     "#morbitiles",
     "#tilesdealer",
     "#railfreight",
+    "#sanitaryware",
     "#siliguri",
-    "#patna",
     "#guwahati",
-    "#containerexpress"
+    "#patna",
+    "#containerxpress"
   ],
   "type": "carousel",
   "status": "draft",

@@ -5,9 +5,10 @@ def make(**over):
     base = dict(
         id="2026-12-01-rail-for-tiles", type="carousel", topic="rail for tiles",
         slides=[
-            {"kind": "cover", "title": "Tiles ab train se bhi"},
-            {"kind": "info", "title": "Kaise?", "bullets": ["Factory se pickup", "Rail container"]},
-            {"kind": "cta", "title": "Enquiry karein", "body": "Bio mein WhatsApp link"},
+            {"kind": "cover", "photo": "rake-yard", "title": "Tiles ab *train* se bhi"},
+            {"kind": "photo", "photo": "factory-loading", "title": "Kaise?",
+             "callouts": [{"t": "Factory se pickup", "at": [30, 40]}, {"t": "Rail container"}]},
+            {"kind": "cta", "title": "Enquiry karein", "chat": ["Order ready hai", "Ho jayega"]},
         ],
         caption="Caption", hashtags=["#morbi"], status="draft",
         publish_date="2026-12-01", ig_media_id=None,
@@ -33,7 +34,7 @@ def test_validate_too_few_slides():
     assert any("slides" in e for e in validate_post(make(slides=[{"kind": "cover", "title": "x"}])))
 
 def test_validate_too_many_slides():
-    slides = [{"kind": "info", "title": str(i)} for i in range(11)]
+    slides = [{"kind": "steps", "title": str(i), "steps": []} for i in range(11)]
     assert any("slides" in e for e in validate_post(make(slides=slides)))
 
 def test_load_queue_sorted(tmp_path):
@@ -48,3 +49,15 @@ def test_validate_caption_too_long():
 def test_validate_too_many_hashtags():
     # Instagram allows max 30 hashtags per post
     assert any("hashtags" in e for e in validate_post(make(hashtags=[f"#t{i}" for i in range(31)])))
+
+
+def test_validate_unknown_kind_and_missing_photo():
+    errs = validate_post(make(slides=[
+        {"kind": "info", "title": "a"},
+        {"kind": "cover", "photo": "no-such-photo", "title": "b"},
+        {"kind": "cta", "title": "c"}]))
+    assert any("unknown slide kinds" in e for e in errs)
+    assert any("no-such-photo" in e for e in errs)
+
+def test_validate_ok_for_fixture():
+    assert validate_post(make()) == []

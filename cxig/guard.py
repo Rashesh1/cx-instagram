@@ -14,11 +14,9 @@ RULES = [
 
 
 def post_text(post) -> str:
-    parts = [post.caption]
-    for s in post.slides:
-        parts += [s.get("title", ""), s.get("body", "")]
-        parts += s.get("bullets", [])
-    return "\n".join(p for p in parts if p)
+    from cxig.render import text_values  # every visible slide string, incl. pills, steps, chat
+    parts = [post.caption] + [t for s in post.slides for t in text_values(s)]
+    return re.sub(r"\*|==", "", "\n".join(p for p in parts if p))  # drop accent markup
 
 
 def check_post(post) -> list[str]:

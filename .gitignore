@@ -5,3 +5,8 @@ __pycache__/
 *.pyc
 # private ops scripts (contain Oracle tenancy OCIDs); repo will be public
 ops/
+
+# Pexels placeholders: kept local (license), CX-owned photos are committed
+assets/photos/tiles-*.jpg
+assets/photos/sanitary-*.jpg
+assets/photos/light-cartons.jpg
