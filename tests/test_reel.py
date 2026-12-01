@@ -133,3 +133,10 @@ def test_gemini_daily_limit_fails_fast(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError, match="22h43m"):
         synth("नमस्ते", tmp_path / "a.wav")
     assert len(calls) == 1 and sleeps == []
+
+
+def test_headline_markup_spanning_words_is_kept():
+    from cxig.reel import _words_html
+    html = _words_html("Tiles ke saath\n*aur kya* aa sakta hai? ==ek plan==")
+    assert "*" not in html and "==" not in html
+    assert "<em>aur kya</em>" in html and "<mark>ek plan</mark>" in html

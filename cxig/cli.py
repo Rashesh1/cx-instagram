@@ -5,7 +5,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from cxig.models import load_queue, validate_post, reuse_conflicts, QUEUE_DIR
+from cxig.models import load_queue, validate_post, reuse_conflicts, QUEUE_DIR, NARRATORS
 from cxig.guard import check_post
 
 TOKENS = Path("brand/tokens.json")
@@ -51,7 +51,7 @@ def cmd_render(a):
 
 
 def cmd_reel(a):
-    from cxig.reel import render_reel, VOICE
+    from cxig.reel import render_reel, gemini_key, gemini_synth, default_synth
     tokens = json.loads(TOKENS.read_text(encoding="utf-8"))
     posts = load_queue(QUEUE_DIR)
     clashes = reuse_conflicts(posts)
@@ -65,7 +65,9 @@ def cmd_reel(a):
         if not any(s.get("say") or s.get("voice") for s in p.slides):
             print(f"skip {p.id}: no voiceover lines (`voice`) yet")
             continue
-        out = render_reel(p, tokens, Path("media") / p.id / "reel.mp4", voice=a.voice or VOICE, music=a.music)
+        who = a.voice or p.narrator
+        synth = gemini_synth(voice=who, model=NARRATORS[who]) if gemini_key() else default_synth()
+        out = render_reel(p, tokens, Path("media") / p.id / "reel.mp4", music=a.music, synth=synth)
         print(f"reel {out}")
     return 0
 
@@ -92,7 +94,7 @@ def main(argv=None):
     sub.add_parser("validate").set_defaults(fn=cmd_validate)
     r = sub.add_parser("render"); r.add_argument("id", nargs="?", default="all"); r.set_defaults(fn=cmd_render)
     rl = sub.add_parser("reel"); rl.add_argument("id", nargs="?", default="all")
-    rl.add_argument("--voice"); rl.add_argument("--music"); rl.set_defaults(fn=cmd_reel)
+    rl.add_argument("--voice", choices=sorted(NARRATORS), help="override the post's narrator"); rl.add_argument("--music"); rl.set_defaults(fn=cmd_reel)
     pb = sub.add_parser("publish")
     pb.add_argument("--dry-run", action="store_true"); pb.add_argument("--today")
     pb.set_defaults(fn=cmd_publish)

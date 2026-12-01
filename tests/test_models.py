@@ -81,3 +81,11 @@ def test_reuse_conflicts_within_30_days():
     c = make(id="c", publish_date="2027-02-01")
     out = reuse_conflicts([a, b, c])
     assert out["a"] == ["fix-a", "fix-b"] and "c" not in out
+
+
+def test_narrator_must_be_an_owner_picked_voice():
+    from cxig.models import NARRATORS
+    assert validate_post(make()) == [] and make().narrator in NARRATORS
+    assert validate_post(make(narrator="Sulafat")) == []
+    assert any("narrator" in e for e in validate_post(make(narrator="Bob")))
+    assert NARRATORS["Sadaltager"] != NARRATORS["Sulafat"]  # separate free daily quotas

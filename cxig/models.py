@@ -21,9 +21,13 @@ class Post:
     ig_media_id: str | None = None
     pillar: str = "service"  # service = how our rail service works; news = trade news for dealers
     sources: list = field(default_factory=list)  # news only: links the facts came from
+    narrator: str = "Sadaltager"  # reel voice, a key of NARRATORS
 
 
 PILLARS = {"service", "news"}
+# owner-picked Gemini voices (male, female). Each runs on its own model, so each has its own
+# free daily quota (10 voiced lines/day per model).
+NARRATORS = {"Sadaltager": "gemini-3.8-flash-tts", "Sulafat": "gemini-3.8-flash-lite-tts"}
 REUSE_DAYS = 30
 MAX_AI_PHOTOS = 1  # website images are mostly AI-generated; real photos first
 
@@ -49,6 +53,8 @@ def validate_post(p: Post) -> list[str]:
         errs.append(f"photos not found in assets/photos: {missing}")
     if p.pillar not in PILLARS:
         errs.append(f"pillar must be one of {sorted(PILLARS)}, got {p.pillar!r}")
+    if p.narrator not in NARRATORS:
+        errs.append(f"narrator must be one of {sorted(NARRATORS)}, got {p.narrator!r}")
     if p.pillar == "news" and not p.sources:
         errs.append("news posts need at least one source link")
     used = [n for s in p.slides for n in photo_names(s)]

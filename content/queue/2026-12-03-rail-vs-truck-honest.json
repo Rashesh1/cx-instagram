@@ -1,6 +1,7 @@
 {
   "id": "2026-12-03-rail-vs-truck-honest",
   "topic": "honest rail vs truck: who each one is for",
+  "narrator": "Sadaltager",
   "publish_date": "2026-12-03",
   "slides": [
     {
@@ -12,7 +13,14 @@
       ],
       "label": "Tile dealers ka sawaal",
       "title": "Rail ya truck?\n*Kiske liye* kya?",
-      "sub": "Dono ki apni jagah hai. Aapke maal ke hisaab se chuniye."
+      "sub": "Dono ki apni jagah hai. Aapke maal ke hisaab se chuniye.",
+      "voice": [
+        {
+          "say": "रेल या ट्रक? सीधी बात, किसके लिए क्या सही है।",
+          "cap": "Rail ya truck? Seedhi baat, kiske liye kya sahi hai.",
+          "show": 1
+        }
+      ]
     },
     {
       "kind": "compare",
@@ -40,6 +48,17 @@
             "E-way bill aur updates hamare"
           ]
         }
+      ],
+      "voice": [
+        {
+          "say": "जल्दी है, या छोटा लोड? तो ट्रक।",
+          "cap": "Jaldi hai, ya chhota load? Toh truck."
+        },
+        {
+          "say": "प्लान्ड बल्क ऑर्डर? तो रेल।",
+          "cap": "Planned bulk order? Toh rail.",
+          "show": 3
+        }
       ]
     },
     {
@@ -57,6 +76,13 @@
         {
           "t": "Isliye order pehle se plan karein"
         }
+      ],
+      "voice": [
+        {
+          "say": "रेल का मतलब प्लानिंग। रेक भरने में समय लगता है, इसलिए डिलीवरी की विंडो मिलती है, फ़िक्स्ड डेट नहीं।",
+          "cap": "Rail ka matlab planning. Rake bharne mein samay lagta hai, isliye delivery ki window milti hai, fixed date nahi.",
+          "show": 3
+        }
       ]
     },
     {
@@ -68,6 +94,13 @@
       "title": "Factory se *godown* tak",
       "pills": [
         "Beech mein koi khol-band nahi"
+      ],
+      "voice": [
+        {
+          "say": "और रेल में एक सील। फ़ैक्ट्री पे लगी, गोदाम पे खुली।",
+          "cap": "Aur rail mein ek seal. Factory pe lagi, godown pe khuli.",
+          "show": 1
+        }
       ]
     },
     {
@@ -78,6 +111,12 @@
       "chat": [
         "Har mahine 3-4 container ka order hota hai. Rail theek rahega?",
         "Baat karte hain. Agar aapke liye truck behtar hua, to wahi batayenge."
+      ],
+      "voice": [
+        {
+          "say": "आपके लिए क्या सही है? कमेंट में बताइए।",
+          "cap": "Aapke liye kya sahi hai? Comment mein bataiye."
+        }
       ]
     }
   ],

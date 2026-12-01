@@ -2,6 +2,7 @@
   "id": "2026-12-04-morbi-gas-tile-rates",
   "pillar": "news",
   "topic": "Report: Morbi fuel crisis March to November 2026, start, peak, now, what it means for dealers",
+  "narrator": "Sulafat",
   "publish_date": "2026-12-04",
   "slides": [
     {
@@ -13,7 +14,14 @@
       ],
       "label": "March se November tak",
       "title": "Morbi fuel crisis.\n*Ab* kahan hai?",
-      "sub": "Poori kahani 6 slides mein. Save karke rakhiye."
+      "sub": "Poori kahani 6 slides mein. Save karke rakhiye.",
+      "voice": [
+        {
+          "say": "मोरबी फ़्यूल क्राइसिस। मार्च से नवंबर तक, अब कहाँ है?",
+          "cap": "Morbi fuel crisis. March se November tak, ab kahan hai?",
+          "show": 1
+        }
+      ]
     },
     {
       "kind": "timeline",
@@ -46,6 +54,18 @@
           "d": "Zyada units propane par chal rahi hain",
           "now": true
         }
+      ],
+      "voice": [
+        {
+          "say": "मार्च में गैस रुकी, और चार सौ से ज़्यादा यूनिट्स बंद हुईं।",
+          "cap": "March mein gas ruki, aur 400 se zyada units band huin.",
+          "show": 2
+        },
+        {
+          "say": "मई तक धीरे-धीरे रीस्टार्ट, जून में टाइल्स के दाम बढ़े, और अब प्रोपेन वापस।",
+          "cap": "May tak dheere dheere restart, June mein tiles ke daam badhe, aur ab propane wapas.",
+          "show": 5
+        }
       ]
     },
     {
@@ -74,6 +94,13 @@
         {
           "t": "Gas aur propane ke daam abhi bhi badal rahe hain"
         }
+      ],
+      "voice": [
+        {
+          "say": "आज फ़ैक्ट्रियाँ चालू हैं, पर लागत अब भी ऊपर।",
+          "cap": "Aaj factories chalu hain, par laagat ab bhi upar.",
+          "show": 3
+        }
       ]
     },
     {
@@ -96,6 +123,13 @@
           "d": "Last minute mein option kam milte hain",
           "photo": "loading-30824313"
         }
+      ],
+      "voice": [
+        {
+          "say": "तो ऑर्डर, रेडी डेट, और ट्रांसपोर्ट, तीनों पहले से प्लान कीजिए।",
+          "cap": "Toh order, ready date, aur transport, teeno pehle se plan kijiye.",
+          "show": 3
+        }
       ]
     },
     {
@@ -104,7 +138,13 @@
       "label": "Har hafte Morbi aur rail ki khabar",
       "title": "Apne *supplier* ko bhi bhejiye",
       "sub": "Jo khabar aapke maal aur rate ko chhooti hai, hum seedhi bataate hain.",
-      "action": "Follow karein"
+      "action": "Follow karein",
+      "voice": [
+        {
+          "say": "हर हफ़्ते मोरबी की ख़बर के लिए, फ़ॉलो कीजिए।",
+          "cap": "Har hafte Morbi ki khabar ke liye, follow kijiye."
+        }
+      ]
     }
   ],
   "caption": "Morbi fuel crisis: March se November tak, poori kahani.\n\nMarch mein propane ruka aur gas kam hui. Mid March mein 400+ ceramic units ne production roka. April se May tak dheere dheere restart hua, par gas mehngi mili. June mein tiles ke daam badhe (reports ke mutabik lagbhag 10 se 20%). Ab propane wapas hai, par laagat crisis se pehle wale level par nahi lauti.\n\nDealers ke liye: order, ready date aur transport, teeno pehle se plan karein.\n\nAapke market mein daam kitne badle? Comment mein batayiye.\n\nSources: DeshGujarat (18 Mar), Upstox/Newsdrum, BBC via AOL, Indian Ceramic News (June), BusinessLine via TradingView (Oct).",

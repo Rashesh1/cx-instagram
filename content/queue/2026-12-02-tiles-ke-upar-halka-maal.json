@@ -1,6 +1,7 @@
 {
   "id": "2026-12-02-tiles-ke-upar-halka-maal",
   "topic": "light goods can travel along with tiles in the same container",
+  "narrator": "Sulafat",
   "publish_date": "2026-12-02",
   "slides": [
     {
@@ -12,7 +13,14 @@
       ],
       "label": "Tile dealers ke liye kaam ki baat",
       "title": "Tiles ke saath\n*aur kya* aa sakta hai?",
-      "sub": "Ek hi container. Ek hi coordination."
+      "sub": "Ek hi container. Ek hi coordination.",
+      "voice": [
+        {
+          "say": "टाइल्स मँगवाते हैं? तो उसी कंटेनर में और क्या आ सकता है, जानिए।",
+          "cap": "Tiles mangwate hain? Toh usi container mein aur kya aa sakta hai, jaaniye.",
+          "show": 1
+        }
+      ]
     },
     {
       "kind": "grid",
@@ -31,6 +39,13 @@
           "photo": "light-cartons",
           "t": "Halka maal"
         }
+      ],
+      "voice": [
+        {
+          "say": "सैनिटरीवेयर, पैक्ड कार्टन, और हल्का माल, टाइल्स के साथ।",
+          "cap": "Sanitaryware, packed carton, aur halka maal, tiles ke saath.",
+          "show": 3
+        }
       ]
     },
     {
@@ -47,6 +62,13 @@
         },
         {
           "t": "Updates bhi ek hi jagah se"
+        }
+      ],
+      "voice": [
+        {
+          "say": "अलग ट्रांसपोर्ट नहीं ढूँढना। एक पिकअप, एक डिलीवरी, और अपडेट भी एक ही जगह से।",
+          "cap": "Alag transport nahi dhoondhna. Ek pickup, ek delivery, aur update bhi ek hi jagah se.",
+          "show": 3
         }
       ]
     },
@@ -70,6 +92,13 @@
           "d": "Tiles ke saath ek hi container mein",
           "photo": "rail-34425652"
         }
+      ],
+      "voice": [
+        {
+          "say": "बस माल की लिस्ट भेजिए। हम देखकर बताते हैं, फ़िट होगा या नहीं।",
+          "cap": "Bas maal ki list bhejiye. Hum dekh kar batate hain, fit hoga ya nahi.",
+          "show": 3
+        }
       ]
     },
     {
@@ -80,6 +109,12 @@
       "chat": [
         "Tiles ke saath kuch carton cutlery bhi bhejna hai. Ho jayega?",
         "Details bhej dijiye. Fit hone ka check karke turant batate hain."
+      ],
+      "voice": [
+        {
+          "say": "सेव कर लीजिए, अगली बार टाइल्स के साथ कुछ और भेजना हो, तो काम आएगा।",
+          "cap": "Save kar lijiye, agli baar tiles ke saath kuch aur bhejna ho, toh kaam aayega."
+        }
       ]
     }
   ],

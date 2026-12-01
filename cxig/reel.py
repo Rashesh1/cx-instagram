@@ -6,6 +6,7 @@ spoken by a free Microsoft neural voice via edge-tts). On-screen captions use sl
 """
 import asyncio
 import json
+import re
 import subprocess
 import tempfile
 from html import escape
@@ -120,7 +121,9 @@ def _photo(s, fallback):
 def _words_html(title):
     # wrap each word for staggered reveal; keep accent markup intact
     # honour the writer's line breaks, so "60-70 ton" never splits across lines
-    lines = [" ".join(f'<span class="w">{rich(w)}</span>' for w in line.split()) for line in title.split("\n")]
+    # a marked phrase (*aur kya*, ==ek plan==) stays one token so its markup survives the split
+    tok = re.compile(r"\*[^*]+\*\S*|==.+?==\S*|\S+")
+    lines = [" ".join(f'<span class="w">{rich(w)}</span>' for w in tok.findall(line)) for line in title.split("\n")]
     return "<br>".join(lines)
 
 
