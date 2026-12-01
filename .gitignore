@@ -16,3 +16,5 @@ assets/photos/service/*
 
 # reels are rendered locally (large); published from the render machine
 media/**/*.mp4
+media/.voicecache/
+media/**/*.mp3

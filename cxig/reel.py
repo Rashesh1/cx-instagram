@@ -185,6 +185,8 @@ GEMINI_VOICE = "Sadaltager"  # "Knowledgeable"; try Achird (Friendly), Charon (I
 GEMINI_STYLE = ("Warm, confident Indian trader talking to a fellow tile dealer. Natural spoken Hindi, "
                 "lively and sure, a little excited on questions, never salesy. Brisk pace.")
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
+# free tier allows only 10 TTS requests a day: every voiced line is cached so re-renders cost nothing
+VOICE_CACHE = Path(__file__).resolve().parent.parent / "media" / ".voicecache"
 
 
 def gemini_key():
@@ -222,24 +224,32 @@ def _write_wav(raw: bytes, out):
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(raw)
 
 
-def gemini_synth(voice=GEMINI_VOICE, style=GEMINI_STYLE, model=GEMINI_MODEL, session=None, sleep=None):
-    import base64, time, requests
+def gemini_synth(voice=GEMINI_VOICE, style=GEMINI_STYLE, model=GEMINI_MODEL, session=None, sleep=None,
+                 cache_dir=None):
+    import base64, hashlib, re, shutil, time, requests
     key = gemini_key()
     if not key:
         raise RuntimeError("no Gemini key: save it to ~/.config/gemini-key (free at aistudio.google.com/apikey)")
     http, wait = session or requests, sleep or time.sleep
+    cache = Path(cache_dir or VOICE_CACHE)
 
     def synth(text, out):
         out = Path(out).with_suffix(".wav")
+        hit = cache / (hashlib.sha1(json.dumps([model, voice, style, text]).encode()).hexdigest() + ".wav")
+        if hit.exists():
+            shutil.copyfile(hit, out)
+            return _duration(out)
         body = {"model": model,
                 "input": [{"type": "user_input", "content": [{"type": "text", "text": text,
                            "annotations": [{"type": "speech_metadata", "style": style}]}]}],
                 "response_format": {"type": "audio"},
                 "generation_config": {"speech_config": [{"voice": voice}]}}
-        for attempt in range(5):  # free tier rate-limits: back off and retry
+        for attempt in range(5):
             r = http.post(GEMINI_URL, json=body, timeout=120,
                           headers={"x-goog-api-key": key, "Content-Type": "application/json"})
             if r.status_code == 429:
+                if re.search(r"per day|\d+h\d+m", r.text):  # daily quota: waiting won't help today
+                    raise RuntimeError(f"Gemini free voice quota used up for today: {r.text[:300]}")
                 wait(15 * (attempt + 1)); continue
             if r.status_code >= 400:
                 raise RuntimeError(f"Gemini TTS {r.status_code}: {r.text[:300]}")
@@ -247,7 +257,10 @@ def gemini_synth(voice=GEMINI_VOICE, style=GEMINI_STYLE, model=GEMINI_MODEL, ses
             if not data:
                 raise RuntimeError(f"Gemini TTS returned no audio: {str(r.json())[:300]}")
             _write_wav(base64.b64decode(data), out)
-            return trim_silence(out)
+            d = trim_silence(out)
+            cache.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(out, hit)
+            return d
         raise RuntimeError("Gemini TTS still rate-limited after 5 tries")
     return synth
 

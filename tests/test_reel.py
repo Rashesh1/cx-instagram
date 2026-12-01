@@ -82,3 +82,54 @@ def test_gemini_synth_parses_audio_and_retries(tmp_path, monkeypatch):
     assert body["generation_config"]["speech_config"][0]["voice"] == "Achird"
     assert body["input"][0]["content"][0]["annotations"][0]["type"] == "speech_metadata"
     assert calls[1][2]["x-goog-api-key"] == "k"
+
+
+def _fake_gemini(monkeypatch):
+    """Fake Gemini HTTP session that always returns a tiny wav; records request bodies."""
+    import base64, io, wave
+    from cxig import reel
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(reel, "trim_silence", lambda p: 1.25)
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(b"\0\0" * 2400)
+    ok = {"steps": [{"content": [{"type": "audio", "data": base64.b64encode(buf.getvalue()).decode()}]}]}
+
+    class R:
+        status_code, text = 200, ""
+        def json(s): return ok
+    calls = []
+
+    class S:
+        def post(s, url, json, timeout, headers): calls.append(json); return R()
+    return S(), calls
+
+
+def test_gemini_cache_makes_rerenders_free(tmp_path, monkeypatch):
+    from cxig import reel
+    monkeypatch.setattr(reel, "_duration", lambda p: 1.25)
+    sess, calls = _fake_gemini(monkeypatch)
+    synth = reel.gemini_synth(voice="Achird", session=sess, cache_dir=tmp_path / "cache")
+    synth("नमस्ते", tmp_path / "a.wav")
+    assert synth("नमस्ते", tmp_path / "b.wav") == 1.25
+    assert len(calls) == 1 and (tmp_path / "b.wav").read_bytes()[:4] == b"RIFF"
+    reel.gemini_synth(voice="Charon", session=sess, cache_dir=tmp_path / "cache")("नमस्ते", tmp_path / "c.wav")
+    assert len(calls) == 2  # other voice = other cache entry
+
+
+def test_gemini_daily_limit_fails_fast(tmp_path, monkeypatch):
+    import pytest
+    from cxig import reel
+
+    class R:
+        status_code = 429
+        text = '{"error":{"message":"Rate limit exceeded (limit: 10 requests per day on Free Tier). Please retry in 22h43m46s"}}'
+    calls, sleeps = [], []
+
+    class S:
+        def post(s, *a, **k): calls.append(1); return R()
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    synth = reel.gemini_synth(session=S(), sleep=sleeps.append, cache_dir=tmp_path)
+    with pytest.raises(RuntimeError, match="22h43m"):
+        synth("नमस्ते", tmp_path / "a.wav")
+    assert len(calls) == 1 and sleeps == []
