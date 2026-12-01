@@ -63,12 +63,21 @@ window.setT = (t) => {
       w.style.opacity = a; w.style.transform = `translateY(${(1 - a) * 40}px)`;
     });
     el.querySelectorAll('.pts li').forEach((li, k) => {
-      const a = ease((u - 0.8 - k * Math.max((s.dur - 1.8) / Math.max(s.npts, 1), 0.45)) / 0.4);
+      const at = s.point_at ? s.point_at[k] : 0.8 + k * Math.max((s.dur - 1.8) / Math.max(s.npts, 1), 0.45);
+      const a = ease((u - at) / 0.35);
       li.style.opacity = a; li.style.transform = `translateX(${(1 - a) * -30}px)`;
     });
-    const ws = el.querySelectorAll('.cap span'), n = ws.length, talk = Math.max(s.dur - %f, 0.5);
-    const cur = Math.floor(Math.min(Math.max(u, 0) / talk, 0.999) * n);
-    ws.forEach((w, k) => { w.className = k < cur ? 'on' : (k === cur ? 'on now' : ''); });
+    // caption = the line being spoken right now; words light up through that line
+    const cur = s.lines.reduce((c, l, k) => (u >= l.start ? k : c), 0);
+    el.querySelectorAll('.cap p').forEach((p, k) => {
+      p.style.display = k === cur ? 'block' : 'none';
+      if (k !== cur) return;
+      const l = s.lines[k], ws = p.querySelectorAll('span');
+      const x = Math.min(Math.max((u - l.start) / l.dur, 0), 0.999);
+      let acc = 0; const total = [...ws].reduce((a, w) => a + w.textContent.length + 1, 0);
+      ws.forEach(w => { const st = acc / total; acc += w.textContent.length + 1;
+        w.className = x >= acc / total ? 'on' : (x >= st ? 'on now' : ''); });
+    });
   });
   document.querySelectorAll('.bar i b').forEach((b, i) => {
     const s = S[i]; b.style.width = (Math.min(Math.max((t - s.start) / s.dur, 0), 1) * 100) + '%%';
@@ -125,16 +134,18 @@ def build_reel_html(post, tokens, scenes) -> str:
     body = ""
     for i, sc in enumerate(scenes):
         pts = "".join(f"<li>{escape(p)}</li>" for p in sc["points"])
-        cap = " ".join(f"<span>{escape(w)}</span>" for w in sc["cap"].split())
+        cap = "".join("<p>" + " ".join(f"<span>{escape(w)}</span>" for w in ln["cap"].split()) + "</p>"
+                      for ln in sc["lines"])
         label = f'<div class="label">{escape(sc["label"])}</div>' if sc["label"] else ""
         body += (f'<div class="scene" id="s{i}"><div class="ph"><img src="{_ph(sc["photo"])}"></div>'
                  f'<div class="txt">{label}<h1>{_words_html(sc["title"])}</h1><ul class="pts">{pts}</ul>'
                  f'<div class="cap">{cap}</div></div></div>')
-    meta = json.dumps([{"start": sc["start"], "dur": sc["dur"], "npts": len(sc["points"])} for sc in scenes])
+    meta = json.dumps([{"start": sc["start"], "dur": sc["dur"], "npts": len(sc["points"]), "point_at": sc["point_at"],
+                        "lines": [{"start": ln["start"], "dur": ln["dur"]} for ln in sc["lines"]]} for sc in scenes])
     head = (f'<div class="bar">{bars}</div><div class="brand"><img src="{_data_uri(str(LOGO))}">'
             f'{escape(tokens["brand_name"])}</div>')
     return (f'<!doctype html><html><head><meta charset="utf-8"><link href="{FONTS}" rel="stylesheet">'
-            f'<style>{css}</style></head><body>{head}{body}<script>{JS % (meta, PAD)}</script></body></html>')
+            f'<style>{css}</style></head><body>{head}{body}<script>{JS % meta}</script></body></html>')
 
 
 async def _tts(text, out, voice):
@@ -148,44 +159,76 @@ def _duration(path) -> float:
     return float(r.stdout.strip())
 
 
-def plan_scenes(post, workdir, voice=VOICE):
-    """Voice each slide and lay scenes on a timeline. Slides without `say` are skipped (not reel-ready)."""
-    scenes, t, last_photo = [], 0.0, None
+def edge_synth(voice=VOICE):
+    def synth(text, out):
+        asyncio.run(_tts(text, out, voice))
+        return _duration(out)
+    return synth
+
+
+def _lines(slide):
+    """Spoken lines of a slide: `voice` [{say, cap, show?}] or a single `say` + `cap`."""
+    if slide.get("voice"):
+        return slide["voice"]
+    if slide.get("say"):
+        return [{"say": slide["say"], "cap": slide.get("cap", "")}]
+    return []
+
+
+def plan_scenes(post, workdir, voice=VOICE, synth=None):
+    """Voice every line separately and lay scenes on a timeline (slides without lines are skipped)."""
+    synth = synth or edge_synth(voice)
+    scenes, t, last_photo, n = [], 0.0, None, 0
     for i, s in enumerate(post.slides):
-        if not s.get("say"):
+        spoken = _lines(s)
+        if not spoken:
             continue
-        audio = Path(workdir) / f"v{i}.mp3"
-        asyncio.run(_tts(s["say"], audio, voice))
-        dur = _duration(audio) + PAD
+        lines, u = [], 0.0
+        for ln in spoken:
+            audio = Path(workdir) / f"v{n}.mp3"; n += 1
+            d = synth(ln["say"], audio)
+            line = {"start": u, "dur": d, "cap": ln.get("cap", ""), "audio": audio}
+            if "show" in ln:
+                line["show"] = ln["show"]
+            lines.append(line); u += d
+        points = _points(s)[:4]
+        shows = [ln for ln in lines if "show" in ln]
+        point_at = None
+        if shows:  # only points the voice reads; point k appears when its line starts
+            points = points[:max(ln["show"] for ln in shows)]
+            point_at = [next((ln["start"] for ln in shows if ln["show"] >= k), u) for k in range(1, len(points) + 1)]
         last_photo = _photo(s, last_photo)
         if last_photo is None:
             raise ValueError(f"slide {i + 1} has no photo to show in the reel")
-        scenes.append({"start": t, "dur": dur, "audio": audio, "photo": last_photo, "title": s["title"],
-                       "label": s.get("label", ""), "points": _points(s)[:3], "cap": s.get("cap", "")})
+        dur = u + PAD
+        scenes.append({"start": t, "dur": dur, "lines": lines, "point_at": point_at, "photo": last_photo,
+                       "title": s["title"], "label": s.get("label", ""), "points": points})
         t += dur
     if not scenes:
-        raise ValueError("no slide has a `say` line; nothing to voice")
+        raise ValueError("no slide has spoken lines (`voice` or `say`); nothing to voice")
     return scenes
 
 
-def render_reel(post, tokens, out_path, voice=VOICE, music=None) -> Path:
+def render_reel(post, tokens, out_path, voice=VOICE, music=None, synth=None) -> Path:
     from playwright.sync_api import sync_playwright
 
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
-        scenes = plan_scenes(post, tmp, voice)
+        scenes = plan_scenes(post, tmp, voice, synth)
         total = scenes[-1]["start"] + scenes[-1]["dur"]
         # audio: each line padded to its scene length, then concatenated
-        ins, flt = [], []
-        for k, sc in enumerate(scenes):
-            ins += ["-i", str(sc["audio"])]
-            flt.append(f"[{k}:a]aresample=44100,apad,atrim=0:{sc['dur']:.3f}[a{k}]")
-        flt.append("".join(f"[a{k}]" for k in range(len(scenes))) + f"concat=n={len(scenes)}:v=0:a=1[voice]")
+        ins, flt, k = [], [], 0
+        for sc in scenes:
+            for j, ln in enumerate(sc["lines"]):
+                slot = ln["dur"] + (PAD if j == len(sc["lines"]) - 1 else 0)
+                ins += ["-i", str(ln["audio"])]
+                flt.append(f"[{k}:a]aresample=44100,apad,atrim=0:{slot:.3f}[a{k}]"); k += 1
+        flt.append("".join(f"[a{i}]" for i in range(k)) + f"concat=n={k}:v=0:a=1[voice]")
         mix = "[voice]"
         if music:  # optional royalty-free bed, kept low under the voice
             ins += ["-stream_loop", "-1", "-i", str(music)]
-            flt.append(f"[{len(scenes)}:a]volume=0.12,atrim=0:{total:.3f}[bg];[voice][bg]amix=inputs=2:duration=first[mix]")
+            flt.append(f"[{k}:a]volume=0.12,atrim=0:{total:.3f}[bg];[voice][bg]amix=inputs=2:duration=first[mix]")
             mix = "[mix]"
         voice_wav = Path(tmp) / "voice.m4a"
         subprocess.run(["ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(flt), "-map", mix,

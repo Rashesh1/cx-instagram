@@ -62,8 +62,8 @@ def cmd_reel(a):
         if probs:
             print(f"skip {p.id}: {'; '.join(probs)}")
             continue
-        if not any(s.get("say") for s in p.slides):
-            print(f"skip {p.id}: no voiceover lines (`say`) yet")
+        if not any(s.get("say") or s.get("voice") for s in p.slides):
+            print(f"skip {p.id}: no voiceover lines (`voice`) yet")
             continue
         out = render_reel(p, tokens, Path("media") / p.id / "reel.mp4", voice=a.voice or VOICE, music=a.music)
         print(f"reel {out}")

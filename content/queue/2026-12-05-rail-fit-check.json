@@ -14,8 +14,13 @@
       "label": "Tile aur sanitaryware dealers",
       "title": "Mahine mein\n60-70 ton *maal?*",
       "sub": "Morbi se mangwate hain? Yaani 2+ container. Yeh 30 second test aapke liye hai.",
-      "say": "महीने में दो से ज़्यादा कंटेनर, यानी साठ-सत्तर टन माल, मोरबी से मंगवाते हैं? तो यह तीस सेकंड का टेस्ट आपके लिए है।",
-      "cap": "Mahine mein 60-70 ton maal Morbi se? Yeh test aapke liye hai."
+      "voice": [
+        {
+          "say": "महीने में साठ-सत्तर टन माल, मोरबी से? तो रुकिए, यह टेस्ट आपके लिए है।",
+          "cap": "Mahine mein 60-70 ton maal, Morbi se? Toh rukiye, yeh test aapke liye hai.",
+          "show": 1
+        }
+      ]
     },
     {
       "kind": "checklist",
@@ -30,8 +35,27 @@
         "Har baar truck dhoondhne se thak gaye hain"
       ],
       "verdict": "3 ya zyada *haan*? Rail aapke kaam ka hai.",
-      "say": "बस पाँच सवाल। हर महीने साठ टन से ज़्यादा माल? ऑर्डर पहले से प्लान होता है? माल मोरबी से आता है? तीन या ज़्यादा हाँ, तो रेल आपके काम की है।",
-      "cap": "3 ya zyada haan? Rail aapke kaam ka hai."
+      "voice": [
+        {
+          "say": "साठ टन से ज़्यादा माल?",
+          "cap": "60 ton se zyada maal?",
+          "show": 1
+        },
+        {
+          "say": "ऑर्डर पहले से प्लान?",
+          "cap": "Order pehle se plan?",
+          "show": 2
+        },
+        {
+          "say": "माल मोरबी से?",
+          "cap": "Maal Morbi se?",
+          "show": 3
+        },
+        {
+          "say": "तीन हाँ? तो रेल आपके काम की है!",
+          "cap": "Teen haan? Toh rail aapke kaam ka hai!"
+        }
+      ]
     },
     {
       "kind": "compare",
@@ -60,8 +84,17 @@
           ]
         }
       ],
-      "say": "लोग कहते हैं रेल में माल की ख़बर नहीं मिलती। सच यह है, रास्ते भर अपडेट मिलते हैं।",
-      "cap": "Raste bhar updates. E-way bill hamara."
+      "voice": [
+        {
+          "say": "लोग कहते हैं, रेल में माल की ख़बर नहीं मिलती।",
+          "cap": "Log kehte hain, rail mein maal ki khabar nahi milti."
+        },
+        {
+          "say": "सच? रास्ते भर अपडेट, और ई-वे बिल हमारा।",
+          "cap": "Sach? Raste bhar update, aur e-way bill hamara.",
+          "show": 3
+        }
+      ]
     },
     {
       "kind": "photo",
@@ -79,8 +112,13 @@
           "t": "Bina planning ka order"
         }
       ],
-      "say": "पर सीधी बात: माल तुरंत चाहिए, या छोटा लोड है, तो ट्रक ही बेहतर है।",
-      "cap": "Turant ya chhota load? Truck hi behtar."
+      "voice": [
+        {
+          "say": "पर माल तुरंत चाहिए, या छोटा लोड है? तो ट्रक ही बेहतर।",
+          "cap": "Par maal turant chahiye, ya chhota load? Toh truck hi behtar.",
+          "show": 3
+        }
+      ]
     },
     {
       "kind": "cta",
@@ -89,8 +127,13 @@
       "title": "Kisi *partner* ko bhejiye",
       "action": "Save karein",
       "sub": "Jo har mahine Morbi se maal mangwata hai.",
-      "say": "इसे सेव कीजिए, और उस पार्टनर को भेजिए जो हर महीने मोरबी से माल मंगवाता है।",
-      "cap": "Save karein. Partner ko bhejiye."
+      "voice": [
+        {
+          "say": "सेव कीजिए, और उस पार्टनर को भेजिए जो मोरबी से माल मंगवाता है।",
+          "cap": "Save kijiye, aur us partner ko bhejiye jo Morbi se maal mangwata hai.",
+          "show": 1
+        }
+      ]
     }
   ],
   "caption": "Mahine mein 2 se zyada container, yaani 60-70 ton maal, Morbi se mangwate hain? Yeh 30 second test kijiye.\n\nRail har dealer ke liye nahi hai. Jo bulk mein, plan karke, Morbi se maal mangwate hain, unke liye rail kaam ka hai. Urgent ya chhote load ke liye truck hi theek hai.\n\nAapke kitne 'haan' aaye? Comment mein number likhiye.",

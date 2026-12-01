@@ -20,8 +20,36 @@ def test_photo_falls_back_to_nested_then_previous():
 
 def test_reel_html_has_scene_per_voiced_slide_and_escapes():
     scenes = [{"start": 0, "dur": 2.0, "photo": "fix-a", "title": "Rail *sahi* hai", "label": "01",
-               "points": ["<b>x</b>"], "cap": "Rail sahi"},
-              {"start": 2.0, "dur": 1.5, "photo": "fix-b", "title": "Bye", "label": "", "points": [], "cap": "Bye"}]
+               "points": ["<b>x</b>"], "point_at": [0.5], "lines": [{"start": 0, "dur": 1.4, "cap": "Rail sahi"}]},
+              {"start": 2.0, "dur": 1.5, "photo": "fix-b", "title": "Bye", "label": "", "points": [], "point_at": None,
+               "lines": [{"start": 0, "dur": 0.9, "cap": "Bye"}]}]
     html = build_reel_html(make(), TOKENS, scenes)
     assert html.count('class="scene"') == 2 and "<em>sahi</em>" in html and "&lt;b&gt;x&lt;/b&gt;" in html
-    assert "setT" in html and '"dur": 1.5' in html
+    assert "setT" in html and '"dur": 1.5' in html and "<p><span>Rail</span> <span>sahi</span></p>" in html
+
+
+def test_lines_drive_caption_and_points_timing():
+    from cxig.reel import plan_scenes
+    from tests.test_models import make
+    durs = iter([1.0, 2.0, 1.5])
+    post = make(slides=[
+        {"kind": "checklist", "photo": "fix-a", "title": "T", "items": ["q1", "q2"],
+         "voice": [{"say": "intro", "cap": "Intro line"},
+                   {"say": "one", "cap": "Question one", "show": 1},
+                   {"say": "two", "cap": "Question two", "show": 2}]},
+        {"kind": "cta", "title": "x"}, {"kind": "cta", "title": "y"}])
+    scenes = plan_scenes(post, "/tmp", synth=lambda text, out: next(durs))
+    sc = scenes[0]
+    assert [l["start"] for l in sc["lines"]] == [0.0, 1.0, 3.0]
+    assert [l["cap"] for l in sc["lines"]] == ["Intro line", "Question one", "Question two"]
+    assert sc["point_at"] == [1.0, 3.0]  # each point appears when its line starts
+    assert abs(sc["dur"] - (4.5 + 0.6)) < 1e-9
+
+
+def test_plain_say_string_still_works():
+    from cxig.reel import plan_scenes
+    from tests.test_models import make
+    post = make(slides=[{"kind": "cover", "photo": "fix-a", "title": "T", "say": "hello", "cap": "Hello"},
+                        {"kind": "cta", "title": "x"}, {"kind": "cta", "title": "y"}])
+    sc = plan_scenes(post, "/tmp", synth=lambda text, out: 2.0)[0]
+    assert sc["lines"] == [{"start": 0.0, "dur": 2.0, "cap": "Hello", "audio": sc["lines"][0]["audio"]}]
