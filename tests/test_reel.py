@@ -40,10 +40,11 @@ def test_lines_drive_caption_and_points_timing():
         {"kind": "cta", "title": "x"}, {"kind": "cta", "title": "y"}])
     scenes = plan_scenes(post, "/tmp", synth=lambda text, out: next(durs))
     sc = scenes[0]
-    assert [l["start"] for l in sc["lines"]] == [0.0, 1.0, 3.0]
+    g = 0.12  # LINE_GAP after every line
+    assert [round(l["start"], 2) for l in sc["lines"]] == [0.0, 1.0 + g, 3.0 + 2 * g]
     assert [l["cap"] for l in sc["lines"]] == ["Intro line", "Question one", "Question two"]
-    assert sc["point_at"] == [1.0, 3.0]  # each point appears when its line starts
-    assert abs(sc["dur"] - (4.5 + 0.6)) < 1e-9
+    assert [round(x, 2) for x in sc["point_at"]] == [1.0 + g, 3.0 + 2 * g]  # point appears when its line starts
+    assert abs(sc["dur"] - (4.5 + 3 * g + 0.6)) < 1e-9
 
 
 def test_plain_say_string_still_works():
@@ -52,4 +53,4 @@ def test_plain_say_string_still_works():
     post = make(slides=[{"kind": "cover", "photo": "fix-a", "title": "T", "say": "hello", "cap": "Hello"},
                         {"kind": "cta", "title": "x"}, {"kind": "cta", "title": "y"}])
     sc = plan_scenes(post, "/tmp", synth=lambda text, out: 2.0)[0]
-    assert sc["lines"] == [{"start": 0.0, "dur": 2.0, "cap": "Hello", "audio": sc["lines"][0]["audio"]}]
+    assert sc["lines"] == [{"start": 0.0, "dur": 2.12, "cap": "Hello", "audio": sc["lines"][0]["audio"]}]

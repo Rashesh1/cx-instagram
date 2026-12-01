@@ -52,8 +52,8 @@
           "show": 3
         },
         {
-          "say": "तीन हाँ? तो रेल आपके काम की है!",
-          "cap": "Teen haan? Toh rail aapke kaam ka hai!"
+          "say": "तीन हाँ, तो रेल आपके काम की है!",
+          "cap": "Teen haan, toh rail aapke kaam ka hai!"
         }
       ]
     },

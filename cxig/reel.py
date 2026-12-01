@@ -15,7 +15,8 @@ from cxig.render import FONTS, _css, _data_uri, _ph, rich, LOGO
 
 W, H, FPS = 1080, 1920, 30
 VOICE = "hi-IN-MadhurNeural"
-PAD = 0.6  # silence after each line so the viewer can read
+PAD = 0.6  # pause at the end of each scene so the viewer can read
+LINE_GAP = 0.12  # breath between lines inside a scene
 
 REEL_CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
@@ -159,10 +160,23 @@ def _duration(path) -> float:
     return float(r.stdout.strip())
 
 
+def trim_silence(path) -> float:
+    """Cut TTS dead air at both ends (it made short lines sound chopped); returns new length."""
+    tmp = Path(path).with_suffix(".trim.wav")
+    edge = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-af",
+                    f"{edge},areverse,{edge},areverse", "-ar", "44100", str(tmp)], check=True)
+    Path(tmp).replace(path)
+    return _duration(path)
+
+
 def edge_synth(voice=VOICE):
     def synth(text, out):
-        asyncio.run(_tts(text, out, voice))
-        return _duration(out)
+        out = Path(out).with_suffix(".wav")
+        mp3 = out.with_suffix(".mp3")
+        asyncio.run(_tts(text, mp3, voice))
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3), str(out)], check=True)
+        return trim_silence(out)
     return synth
 
 
@@ -185,8 +199,8 @@ def plan_scenes(post, workdir, voice=VOICE, synth=None):
             continue
         lines, u = [], 0.0
         for ln in spoken:
-            audio = Path(workdir) / f"v{n}.mp3"; n += 1
-            d = synth(ln["say"], audio)
+            audio = Path(workdir) / f"v{n}.wav"; n += 1
+            d = synth(ln["say"], audio) + LINE_GAP
             line = {"start": u, "dur": d, "cap": ln.get("cap", ""), "audio": audio}
             if "show" in ln:
                 line["show"] = ln["show"]
