@@ -18,3 +18,4 @@ assets/photos/service/*
 media/**/*.mp4
 media/.voicecache/
 media/**/*.mp3
+logs/
