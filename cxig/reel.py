@@ -180,6 +180,86 @@ def edge_synth(voice=VOICE):
     return synth
 
 
+GEMINI_MODEL = "gemini-3.8-flash-tts"
+GEMINI_VOICE = "Sadaltager"  # "Knowledgeable"; try Achird (Friendly), Charon (Informative), Sulafat (Warm)
+GEMINI_STYLE = ("Warm, confident Indian trader talking to a fellow tile dealer. Natural spoken Hindi, "
+                "lively and sure, a little excited on questions, never salesy. Brisk pace.")
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
+
+
+def gemini_key():
+    import os
+    key = os.environ.get("GEMINI_API_KEY")
+    path = Path.home() / ".config" / "gemini-key"
+    if not key and path.exists():
+        key = path.read_text().strip()
+    return key
+
+
+def _find_audio(obj):
+    """Base64 audio from an Interactions API response (shape varies; find the audio part)."""
+    if isinstance(obj, dict):
+        if obj.get("data") and (obj.get("type") == "audio" or "audio" in str(obj.get("mime_type", ""))):
+            return obj["data"]
+        for v in obj.values():
+            hit = _find_audio(v)
+            if hit:
+                return hit
+    elif isinstance(obj, list):
+        for v in obj:
+            hit = _find_audio(v)
+            if hit:
+                return hit
+    return None
+
+
+def _write_wav(raw: bytes, out):
+    if raw[:4] == b"RIFF":
+        Path(out).write_bytes(raw)
+    else:  # raw 16-bit PCM, 24 kHz mono
+        import wave
+        with wave.open(str(out), "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(raw)
+
+
+def gemini_synth(voice=GEMINI_VOICE, style=GEMINI_STYLE, model=GEMINI_MODEL, session=None, sleep=None):
+    import base64, time, requests
+    key = gemini_key()
+    if not key:
+        raise RuntimeError("no Gemini key: save it to ~/.config/gemini-key (free at aistudio.google.com/apikey)")
+    http, wait = session or requests, sleep or time.sleep
+
+    def synth(text, out):
+        out = Path(out).with_suffix(".wav")
+        body = {"model": model,
+                "input": [{"type": "user_input", "content": [{"type": "text", "text": text,
+                           "annotations": [{"type": "speech_metadata", "style": style}]}]}],
+                "response_format": {"type": "audio"},
+                "generation_config": {"speech_config": [{"voice": voice}]}}
+        for attempt in range(5):  # free tier rate-limits: back off and retry
+            r = http.post(GEMINI_URL, json=body, timeout=120,
+                          headers={"x-goog-api-key": key, "Content-Type": "application/json"})
+            if r.status_code == 429:
+                wait(15 * (attempt + 1)); continue
+            if r.status_code >= 400:
+                raise RuntimeError(f"Gemini TTS {r.status_code}: {r.text[:300]}")
+            data = _find_audio(r.json())
+            if not data:
+                raise RuntimeError(f"Gemini TTS returned no audio: {str(r.json())[:300]}")
+            _write_wav(base64.b64decode(data), out)
+            return trim_silence(out)
+        raise RuntimeError("Gemini TTS still rate-limited after 5 tries")
+    return synth
+
+
+def default_synth():
+    """Gemini voice (owner's choice). Edge voice only as a labelled fallback when no key is set."""
+    if gemini_key():
+        return gemini_synth()
+    print("warning: no Gemini key, using the basic Microsoft voice")
+    return edge_synth()
+
+
 def _lines(slide):
     """Spoken lines of a slide: `voice` [{say, cap, show?}] or a single `say` + `cap`."""
     if slide.get("voice"):
@@ -191,7 +271,7 @@ def _lines(slide):
 
 def plan_scenes(post, workdir, voice=VOICE, synth=None):
     """Voice every line separately and lay scenes on a timeline (slides without lines are skipped)."""
-    synth = synth or edge_synth(voice)
+    synth = synth or default_synth()
     scenes, t, last_photo, n = [], 0.0, None, 0
     for i, s in enumerate(post.slides):
         spoken = _lines(s)

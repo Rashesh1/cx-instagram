@@ -54,3 +54,31 @@ def test_plain_say_string_still_works():
                         {"kind": "cta", "title": "x"}, {"kind": "cta", "title": "y"}])
     sc = plan_scenes(post, "/tmp", synth=lambda text, out: 2.0)[0]
     assert sc["lines"] == [{"start": 0.0, "dur": 2.12, "cap": "Hello", "audio": sc["lines"][0]["audio"]}]
+
+
+def test_gemini_synth_parses_audio_and_retries(tmp_path, monkeypatch):
+    import base64, io, wave
+    from cxig import reel
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(reel, "trim_silence", lambda p: 1.25)
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(b"\0\0" * 2400)
+    ok = {"steps": [{"type": "model_output", "content": [{"type": "audio", "data": base64.b64encode(buf.getvalue()).decode()}]}]}
+
+    class R:
+        def __init__(s, code, js): s.status_code, s._js, s.text = code, js, ""
+        def json(s): return s._js
+    calls = []
+
+    class S:
+        def post(s, url, json, timeout, headers):
+            calls.append((url, json, headers))
+            return R(429, {}) if len(calls) == 1 else R(200, ok)
+    synth = reel.gemini_synth(voice="Achird", session=S(), sleep=lambda s: None)
+    assert synth("नमस्ते", tmp_path / "a.wav") == 1.25
+    assert (tmp_path / "a.wav").read_bytes()[:4] == b"RIFF" and len(calls) == 2
+    body = calls[1][1]
+    assert body["generation_config"]["speech_config"][0]["voice"] == "Achird"
+    assert body["input"][0]["content"][0]["annotations"][0]["type"] == "speech_metadata"
+    assert calls[1][2]["x-goog-api-key"] == "k"
