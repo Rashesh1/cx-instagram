@@ -15,6 +15,9 @@ Railway freight forwarder. Origin: **Morbi** (Gujarat). Destinations: **Siliguri
 7. At destination the dealer tells us which container to send when. We plan deliveries around their unloading (one truck takes roughly 3–4 hours to unload; we can send a limited number of trucks per day, so we plan it with the party).
 8. **Zero effort for the dealer**: they only tell us what to pick up and when. Everything after that is our job.
 
+## Load size
+One container = **minimum 32.5 tonnes**. Two containers is about 65 tonnes; a dealer buying 60-70 ton a month from Morbi is a natural rail customer. Use tonnage in hooks; dealers think in tons and containers.
+
 ## What we carry
 - Tiles (main), sanitaryware.
 - **Light items can travel along with tiles** (e.g. disposable cutlery, cartons, other low-weight goods).

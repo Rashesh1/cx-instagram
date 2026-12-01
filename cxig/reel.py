@@ -109,10 +109,9 @@ def _photo(s, fallback):
 
 def _words_html(title):
     # wrap each word for staggered reveal; keep accent markup intact
-    out = []
-    for w in title.replace("\n", " ").split():
-        out.append(f'<span class="w">{rich(w)}</span>')
-    return " ".join(out)
+    # honour the writer's line breaks, so "60-70 ton" never splits across lines
+    lines = [" ".join(f'<span class="w">{rich(w)}</span>' for w in line.split()) for line in title.split("\n")]
+    return "<br>".join(lines)
 
 
 def build_reel_html(post, tokens, scenes) -> str:

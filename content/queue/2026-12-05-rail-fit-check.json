@@ -12,10 +12,10 @@
         "30 second test"
       ],
       "label": "Tile aur sanitaryware dealers",
-      "title": "Mahine mein 2+ container?\n*Yeh* aapke liye hai.",
-      "sub": "5 sawaal. Pata chalega rail aapke kaam ka hai ya nahi.",
-      "say": "महीने में दो से ज़्यादा कंटेनर मंगवाते हैं? तो यह तीस सेकंड का टेस्ट आपके लिए है।",
-      "cap": "Mahine mein 2+ container? Yeh 30 second test aapke liye hai."
+      "title": "Mahine mein\n60-70 ton *maal?*",
+      "sub": "Morbi se mangwate hain? Yaani 2+ container. Yeh 30 second test aapke liye hai.",
+      "say": "महीने में दो से ज़्यादा कंटेनर, यानी साठ-सत्तर टन माल, मोरबी से मंगवाते हैं? तो यह तीस सेकंड का टेस्ट आपके लिए है।",
+      "cap": "Mahine mein 60-70 ton maal Morbi se? Yeh test aapke liye hai."
     },
     {
       "kind": "checklist",
@@ -23,14 +23,14 @@
       "label": "01 · Apne aap se poochhiye",
       "title": "Rail aapke liye *sahi* hai?",
       "items": [
-        "Har mahine ek se zyada container maal aata hai",
+        "Har mahine 60 ton se zyada maal aata hai",
         "Order 2 se 3 hafte pehle plan ho jaata hai",
         "Maal Morbi ya Gujarat se aata hai",
         "Godown pe poora container utaarne ki jagah hai",
         "Har baar truck dhoondhne se thak gaye hain"
       ],
       "verdict": "3 ya zyada *haan*? Rail aapke kaam ka hai.",
-      "say": "बस पाँच सवाल। हर महीने एक से ज़्यादा कंटेनर? ऑर्डर पहले से प्लान होता है? माल मोरबी से आता है? तीन या ज़्यादा हाँ, तो रेल आपके काम की है।",
+      "say": "बस पाँच सवाल। हर महीने साठ टन से ज़्यादा माल? ऑर्डर पहले से प्लान होता है? माल मोरबी से आता है? तीन या ज़्यादा हाँ, तो रेल आपके काम की है।",
       "cap": "3 ya zyada haan? Rail aapke kaam ka hai."
     },
     {
@@ -55,7 +55,7 @@
           "hi": true,
           "items": [
             "Raste bhar updates milte hain",
-            "Ek poore container se shuru",
+            "Ek container (32.5 ton) se shuru",
             "E-way bill aur documents hum sambhalte hain"
           ]
         }
@@ -93,7 +93,7 @@
       "cap": "Save karein. Partner ko bhejiye."
     }
   ],
-  "caption": "Mahine mein 2+ container mangwate hain? Yeh 30 second test kijiye.\n\nRail har dealer ke liye nahi hai. Jo bulk mein, plan karke, Morbi se maal mangwate hain, unke liye rail kaam ka hai. Urgent ya chhote load ke liye truck hi theek hai.\n\nAapke kitne 'haan' aaye? Comment mein number likhiye.",
+  "caption": "Mahine mein 2 se zyada container, yaani 60-70 ton maal, Morbi se mangwate hain? Yeh 30 second test kijiye.\n\nRail har dealer ke liye nahi hai. Jo bulk mein, plan karke, Morbi se maal mangwate hain, unke liye rail kaam ka hai. Urgent ya chhote load ke liye truck hi theek hai.\n\nAapke kitne 'haan' aaye? Comment mein number likhiye.",
   "hashtags": [
     "#tilesdealer",
     "#railfreight",
