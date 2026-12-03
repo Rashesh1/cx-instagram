@@ -140,3 +140,17 @@ def test_headline_markup_spanning_words_is_kept():
     html = _words_html("Tiles ke saath\n*aur kya* aa sakta hai? ==ek plan==")
     assert "*" not in html and "==" not in html
     assert "<em>aur kya</em>" in html and "<mark>ek plan</mark>" in html
+
+
+def test_five_stop_timeline_shows_all_five_points():
+    from cxig.reel import plan_scenes, build_reel_html
+    from tests.test_models import make
+    post = make(slides=[{"kind": "timeline", "photo": "fix-a", "title": "T",
+                         "stops": [{"when": f"W{k}", "t": f"e{k}"} for k in range(5)],
+                         "voice": [{"say": "a", "cap": "A", "show": 2}, {"say": "b", "cap": "B", "show": 5}]},
+                        {"kind": "cta", "title": "x"}])
+    sc = plan_scenes(post, "/tmp", synth=lambda text, out: 1.0)[0]
+    assert len(sc["points"]) == 5 and len(sc["point_at"]) == 5
+    html = build_reel_html(post, {"night": "#000", "paper": "#111", "ink": "#222", "signal": "#333", "teal": "#444",
+                                  "white": "#555", "brand_name": "CX"}, [sc])
+    assert "window.fit" in html and "visibility = u < 0" in html

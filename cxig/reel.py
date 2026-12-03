@@ -6,6 +6,7 @@ spoken by a free Microsoft neural voice via edge-tts). On-screen captions use sl
 """
 import asyncio
 import json
+import shutil
 import re
 import subprocess
 import tempfile
@@ -39,10 +40,10 @@ h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-si
 h1 em{font-family:'Libre Caslon Text',serif;font-style:italic;text-transform:none;color:{signal};letter-spacing:-.01em}
 h1 mark{background:none;color:{signal}}
 h1 .w{display:inline-block;opacity:0;margin-right:.22em}
-.pts{list-style:none;margin-top:24px}
+.pts{list-style:none;margin-top:24px;flex:none}
 .pts li{font-size:40px;font-weight:600;line-height:1.25;padding:12px 0;display:flex;gap:20px;opacity:0}
 .pts li::before{content:'';flex:none;width:22px;height:22px;margin-top:14px;border-radius:50%;background:{signal}}
-.cap{margin-top:auto;font-size:44px;font-weight:700;line-height:1.3;padding-top:22px;border-top:3px solid rgba(127,127,127,.25)}
+.cap{flex:none;margin-top:auto;font-size:44px;font-weight:700;line-height:1.3;padding-top:22px;border-top:3px solid rgba(127,127,127,.25)}
 .cap span{opacity:.18}
 .cap span.on{opacity:1}
 .cap span.now{box-shadow:inset 0 -10px 0 {signal}}
@@ -52,12 +53,31 @@ h1 .w{display:inline-block;opacity:0;margin-right:.22em}
 JS = """
 const S = %s;
 const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 4);
+window.fit = () => {
+  const steps = [[104, 40, 44], [92, 36, 42], [84, 33, 40], [76, 30, 38], [68, 28, 36]];
+  const bad = [];
+  document.querySelectorAll('.scene').forEach((sc, i) => {
+    const txt = sc.querySelector('.txt'), ps = [...sc.querySelectorAll('.cap p')];
+    const fits = () => ps.every(p => { ps.forEach(q => q.style.display = q === p ? 'block' : 'none');
+                                       return txt.scrollHeight <= txt.clientHeight + 1; });
+    let ok = false;
+    for (const [h, pt, cp] of steps) {
+      sc.querySelector('h1').style.fontSize = h + 'px';
+      sc.querySelectorAll('.pts li').forEach(li => li.style.fontSize = pt + 'px');
+      sc.querySelector('.cap').style.fontSize = cp + 'px';
+      if (fits()) { ok = true; break; }
+    }
+    if (!ok) bad.push(i);
+  });
+  return bad;
+};
 window.setT = (t) => {
   S.forEach((s, i) => {
     const el = document.getElementById('s' + i), u = t - s.start;
     const vis = u >= -0.25 && u < s.dur;
     el.style.opacity = vis ? Math.min(ease((u + 0.25) / 0.35), u > s.dur - 0.2 ? (s.dur - u) / 0.2 : 1) : 0;
     if (!vis) return;
+    el.querySelectorAll('.label, .cap').forEach(x => x.style.visibility = u < 0 ? 'hidden' : 'visible');
     const p = Math.max(u, 0) / s.dur;
     el.querySelector('.ph img').style.transform = `scale(${1.06 + 0.10 * p}) translateY(${-18 * p}px)`;
     el.querySelectorAll('h1 .w').forEach((w, k) => {
@@ -301,7 +321,7 @@ def plan_scenes(post, workdir, voice=VOICE, synth=None):
             if "show" in ln:
                 line["show"] = ln["show"]
             lines.append(line); u += d
-        points = _points(s)[:4]
+        points = _points(s)[:5]  # auto-fit (window.fit) shrinks text so these stay inside the safe box
         shows = [ln for ln in lines if "show" in ln]
         point_at = None
         if shows:  # only points the voice reads; point k appears when its line starts
@@ -333,7 +353,7 @@ def render_reel(post, tokens, out_path, voice=VOICE, music=None, synth=None) -> 
             for j, ln in enumerate(sc["lines"]):
                 slot = ln["dur"] + (PAD if j == len(sc["lines"]) - 1 else 0)
                 ins += ["-i", str(ln["audio"])]
-                flt.append(f"[{k}:a]aresample=44100,apad,atrim=0:{slot:.3f}[a{k}]"); k += 1
+                flt.append(f"[{k}:a]aresample=48000,apad,atrim=0:{slot:.3f}[a{k}]"); k += 1
         flt.append("".join(f"[a{i}]" for i in range(k)) + f"concat=n={k}:v=0:a=1[voice]")
         mix = "[voice]"
         if music:  # optional royalty-free bed, kept low under the voice
@@ -342,16 +362,24 @@ def render_reel(post, tokens, out_path, voice=VOICE, music=None, synth=None) -> 
             mix = "[mix]"
         voice_wav = Path(tmp) / "voice.m4a"
         subprocess.run(["ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(flt), "-map", mix,
-                        "-c:a", "aac", "-b:a", "160k", str(voice_wav)], check=True)
+                        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", str(voice_wav)], check=True)
+        part = Path(tmp) / "reel.mp4"  # write aside; a failed or interrupted render never clobbers the last good reel
         enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "image2pipe", "-framerate", str(FPS),
-                                "-i", "-", "-i", str(voice_wav), "-c:v", "libx264", "-pix_fmt", "yuv420p",
-                                "-preset", "medium", "-crf", "20", "-c:a", "copy", "-shortest",
-                                "-movflags", "+faststart", str(out_path)], stdin=subprocess.PIPE)
+                                "-i", "-", "-i", str(voice_wav), "-c:v", "libx264",
+                                # Instagram re-compresses: upload high quality, standard TV range, BT.709 tags
+                                "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p",
+                                "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709",
+                                "-color_trc", "bt709", "-profile:v", "high", "-preset", "slow", "-crf", "16",
+                                "-c:a", "copy", "-shortest",
+                                "-movflags", "+faststart", str(part)], stdin=subprocess.PIPE)
         with sync_playwright() as p:
             browser = p.chromium.launch()
             page = browser.new_page(viewport={"width": W, "height": H})
             page.set_content(build_reel_html(post, tokens, scenes), wait_until="networkidle")
             page.evaluate("document.fonts.ready")
+            bad = page.evaluate("fit()")
+            if bad:  # text would run into Instagram's buttons or overlap: shorten the slide copy
+                raise ValueError(f"reel text does not fit on scene(s) {[b + 1 for b in bad]}: shorten title, points or caption")
             for f in range(int(total * FPS)):
                 page.evaluate(f"setT({f / FPS})")
                 enc.stdin.write(page.screenshot(type="jpeg", quality=88))
@@ -359,4 +387,8 @@ def render_reel(post, tokens, out_path, voice=VOICE, music=None, synth=None) -> 
         enc.stdin.close()
         if enc.wait() != 0:
             raise RuntimeError("ffmpeg failed to encode the reel")
+        got = _duration(part)
+        if abs(got - total) > 0.5:
+            raise RuntimeError(f"reel came out {got:.1f}s, expected {total:.1f}s; not saved")
+        shutil.move(str(part), out_path)
     return out_path
