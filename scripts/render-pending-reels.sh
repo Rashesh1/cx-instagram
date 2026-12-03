@@ -19,7 +19,7 @@ done_ids=(); failed=()
 for id in $up $past; do
   echo "$(date '+%F %T') render $id"
   [[ -n $DRY ]] && continue
-  if .venv/bin/python -m cxig reel $id; then done_ids+=$id; else failed+=$id; fi
+  if .venv/bin/python -m cxig reel $id && zsh scripts/upload-copy.sh $id; then done_ids+=$id; else failed+=$id; fi
 done
 msg="Reels ready: ${#done_ids} (${(j:, :)done_ids}). Waiting on quota: ${#failed}."
 echo "$(date '+%F %T') $msg"
